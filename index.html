@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tanjim Samad Swapnil | Research portfolio</title>
+<meta name="description" content="Tanjim Samad Swapnil, Mechatronics Engineer (RUET). Research in multilingual robotics, computer vision and embedded systems, with interactive 3D project models.">
+<meta property="og:title" content="Tanjim Samad Swapnil | Research portfolio">
+<meta property="og:description" content="Robotics, multilingual NLP, computer vision and embedded systems. Thesis: BengaliRoboNLP.">
+<meta property="og:image" content="img/avatar.jpg">
+<link rel="icon" href="img/avatar.jpg">
+<meta name="claude:search" content="A dark, engineering-styled research showcase page for a mechatronics engineering graduate. It opens with a diagram of a bilingual voice-controlled robotic arm pipeline, then lists research themes, publications and manuscripts with filterable status, the thesis system with build photos and YOLO results, a playable CGI walkthrough of the thesis robot executing a code-switched pick-and-place command, an experience timeline, honours, a scrollable strip of LinkedIn posts, a profile photo, filterable engineering project cards with interactive drag-to-rotate 3D hardware models with rigid-body physics (tumbling cartons, arena debris, a PID-balanced inverted pendulum, tractor suspension with dust), animated hardware illustrations, animated overviews, build photos and signal-flow diagrams styled like code windows with sensor-to-actuator signal paths, open-source repositories, methods, an education timeline and research interests. Similar to an academic portfolio or PhD applicant research page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#00342d;--bg2:#00463c;--card:#0a5247;--line:#1f6b5f;--ink:#eef8e4;--mute:#b4d2c4;--lime:#e6f5c8;--acc:#c6f36b;--coral:#ff6f59}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0}
+a{color:var(--acc)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(48px,7vw,88px) 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+.lead{color:var(--mute);max-width:68ch;margin:0 0 32px}
+.scroll{overflow-x:auto}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg2) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:20px;align-items:center;height:56px}
+nav b{font-family:"Inter Tight";font-size:17px;white-space:nowrap}
+nav .scroll{display:flex;gap:18px;margin-left:auto}
+nav .scroll a{flex:none;color:var(--mute);text-decoration:none;font-size:14px;padding:8px 0}
+nav .scroll a:hover,nav .scroll a:focus-visible{color:var(--ink)}
+@media(max-width:700px){nav b{display:none}nav .scroll{margin-left:0}}
+</style>
+<nav><div class="wrap"><b>Tanjim Samad Swapnil</b><div class="scroll">
+<a href="#themes">Themes</a><a href="#work">Publications</a><a href="#thesis">Thesis</a><a href="#cgi">CGI</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#posts">Posts</a><a href="#code">Code</a><a href="#methods">Methods</a><a href="#education">Education</a><a href="#contact">Contact</a>
+</div></div></nav>
+
+<style>
+.hero{background:linear-gradient(rgba(198,243,107,.06) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(198,243,107,.06) 1px,transparent 1px) 0 0/32px 32px,var(--bg2);padding:clamp(40px,6vw,72px) 0 clamp(40px,6vw,64px)}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.boot{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;color:var(--acc);margin:0 0 16px}
+.boot i{display:inline-block;width:8px;height:15px;background:var(--acc);vertical-align:-2px;margin-left:4px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.me{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.me img{width:88px;height:88px;border-radius:50%;object-fit:cover;border:2px solid var(--acc);box-shadow:0 0 0 6px rgba(198,243,107,.12)}
+.me b{display:block;font-family:"Inter Tight";font-size:19px}
+.me span{color:var(--mute);font-size:14px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero p{color:var(--mute);margin:16px 0 0;max-width:52ch}
+.hero .who{color:var(--lime);font-weight:600;margin-top:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--lime)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;text-decoration:none;font-weight:600}
+.cta .p{background:var(--acc);color:#00342d}.cta .s{border:1px solid var(--line);color:var(--ink)}
+.fig{background:#002a24;border:1px solid var(--line);border-radius:14px;padding:clamp(12px,2vw,22px)}
+.fig svg{width:100%;height:auto;display:block}
+.fig small{display:block;color:var(--mute);margin-top:10px;font-size:13px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero"><div class="wrap">
+<div>
+<div class="me"><img src="img/avatar.jpg" alt="Avatar of Tanjim Samad Swapnil" width="88" height="88"><div><b>Tanjim Samad Swapnil</b><span>Mechatronics Engineer · RUET</span></div></div>
+<p class="boot">&gt; <span id="rot">mechatronics engineer</span><i></i></p>
+<h1>Building machines that see, listen and decide, from the circuit board up</h1>
+<p>I build complete systems, from the language model and the camera pipeline down to the microcontroller and the servo. My research sits where embedded hardware meets machine learning: multilingual command understanding, efficient computer vision, and structural design.</p>
+<div class="who">BSc Mechatronics Engineering, RUET (2022 to 2026), CGPA 3.50/4.00</div>
+<div class="chips"><span>Multilingual NLP</span><span>Robotic manipulation</span><span>Computer vision</span><span>Embedded and IoT</span><span>Reinforcement learning</span><span>Metamaterials</span></div>
+<div class="cta"><a class="p" href="#work">See research</a><a class="s" href="#projects">Projects</a><a class="s" href="https://github.com/tanjimsamad">GitHub</a><a class="s" href="https://www.linkedin.com/in/tanjim-samad-swapnil-73338a239/">LinkedIn</a></div>
+</div>
+<figure class="fig" style="margin:0">
+<svg viewBox="0 0 640 430" role="img" aria-label="BengaliRoboNLP pipeline: voice or text command, MuRIL intent parsing, task planner, camera with YOLOv11m detection and MiDaS depth, ESP32 controller, 5-DOF arm on a mobile base">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c6f36b"/></marker><marker id="arc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff6f59"/></marker></defs>
+<g font-family="Inter,sans-serif" fill="#eef8e4">
+<g fill="none" stroke="#c6f36b" stroke-width="2" class="fl">
+<path d="M166 62H238" marker-end="url(#ar)"/><path d="M395 62H467" marker-end="url(#ar)"/>
+<path d="M166 196C205 196 205 168 238 168" marker-end="url(#ar)"/><path d="M166 214C205 214 205 244 238 244" marker-end="url(#ar)"/>
+<path d="M395 168C432 168 432 196 467 196" marker-end="url(#ar)"/><path d="M395 244C432 244 432 214 467 214" marker-end="url(#ar)"/>
+<path d="M549 94V170" marker-end="url(#ar)"/></g>
+<path d="M549 238V300" fill="none" stroke="#ff6f59" stroke-width="2" class="fl" marker-end="url(#arc)"/>
+<rect x="16" y="30" width="150" height="64" rx="12" fill="#0a5247" stroke="#1f6b5f"/><text x="91" y="56" text-anchor="middle" font-weight="600" font-size="14">Voice / text</text><text x="91" y="76" text-anchor="middle" fill="#b4d2c4" font-size="12">"লাল বোতলটা তোলো"</text>
+<rect x="245" y="30" width="150" height="64" rx="12" fill="#0a5247" stroke="#c6f36b"/><text x="320" y="56" text-anchor="middle" font-weight="600" font-size="14">MuRIL NLU</text><text x="320" y="76" text-anchor="middle" fill="#b4d2c4" font-size="12">intent + object · F1 ≈ 0.93</text>
+<rect x="474" y="30" width="150" height="64" rx="12" fill="#0a5247" stroke="#1f6b5f"/><text x="549" y="56" text-anchor="middle" font-weight="600" font-size="14">Task planner</text><text x="549" y="76" text-anchor="middle" fill="#b4d2c4" font-size="12">pick · place · move</text>
+<rect x="16" y="174" width="150" height="62" rx="12" fill="#0a5247" stroke="#1f6b5f"/><text x="91" y="200" text-anchor="middle" font-weight="600" font-size="14">Camera</text><text x="91" y="220" text-anchor="middle" fill="#b4d2c4" font-size="12">RGB frames</text>
+<rect x="245" y="140" width="150" height="56" rx="12" fill="#0a5247" stroke="#1f6b5f"/><text x="320" y="164" text-anchor="middle" font-weight="600" font-size="14">YOLOv11m</text><text x="320" y="183" text-anchor="middle" fill="#b4d2c4" font-size="12">object detection</text>
+<rect x="245" y="216" width="150" height="56" rx="12" fill="#0a5247" stroke="#1f6b5f"/><text x="320" y="240" text-anchor="middle" font-weight="600" font-size="14">MiDaS DPT-Large</text><text x="320" y="259" text-anchor="middle" fill="#b4d2c4" font-size="12">depth estimation</text>
+<rect x="474" y="174" width="150" height="62" rx="12" fill="#0a5247" stroke="#ff6f59"/><text x="549" y="200" text-anchor="middle" font-weight="600" font-size="14">ESP32</text><text x="549" y="220" text-anchor="middle" fill="#b4d2c4" font-size="12">servo + motor control</text>
+<g transform="translate(474 304)"><g stroke="#e6f5c8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="0" y="48" width="150" height="30" rx="8" fill="#00463c"/><path d="M70 48V30L98 12L128 22"/><path d="M128 22L136 34M128 22L142 16"/></g><circle cx="26" cy="86" r="10" fill="#002a24" stroke="#e6f5c8" stroke-width="3"/><circle cx="124" cy="86" r="10" fill="#002a24" stroke="#e6f5c8" stroke-width="3"/><circle cx="70" cy="30" r="5" fill="#ff6f59"/><circle cx="98" cy="12" r="5" fill="#ff6f59"/></g>
+<text x="16" y="340" fill="#e6f5c8" font-family="Inter Tight,sans-serif" font-size="22" font-weight="700">BengaliRoboNLP</text>
+<text x="16" y="364" fill="#b4d2c4" font-size="13">Thesis system · Bengali, English and code-switched</text>
+<text x="16" y="384" fill="#b4d2c4" font-size="13">commands → 5-DOF arm on a 4-wheel mobile base</text>
+</g>
+</svg>
+<small>Pipeline of my undergraduate thesis, from spoken command to arm motion.</small>
+</figure>
+</div></header>
+
+<style>
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.theme{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:22px}
+.theme h3{font-size:20px;margin-bottom:8px}
+.theme p{margin:0;color:var(--mute);font-size:15px}
+.theme .ti{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.theme .ti svg{width:52px;height:52px}
+.theme .n{font-family:"Inter Tight";font-size:34px;font-weight:700;color:var(--acc);line-height:1;opacity:.5}
+</style>
+<section id="themes"><div class="wrap">
+<h2>Four research directions, one engineering habit</h2>
+<p class="lead">Each line of work starts from a physical problem and ends with something that runs on hardware or is tested on real data.</p>
+<div class="themes" id="themeGrid"></div>
+</div></section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{font:inherit;font-size:14px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--acc);color:#00342d;border-color:var(--acc);font-weight:600}
+.filters button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.list{display:grid;gap:12px}
+.item{display:grid;grid-template-columns:140px minmax(0,1fr);gap:18px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:20px}
+.item h3{font-size:18px;margin-bottom:6px;line-height:1.3}
+.item p{margin:0;color:var(--mute);font-size:15px}
+.item .meta{font-size:13px;color:var(--lime);margin-top:8px}
+.st{align-self:start;font-size:13px;font-weight:600;padding:5px 10px;border-radius:6px;text-align:center}
+.st.pub{background:var(--acc);color:#00342d}.st.acc{background:var(--lime);color:#00342d}.st.prep{border:1px solid var(--mute);color:var(--mute)}
+@media(max-width:600px){.item{grid-template-columns:minmax(0,1fr);gap:10px}.st{justify-self:start}}
+</style>
+<section id="work"><div class="wrap">
+<h2>Publications and manuscripts</h2>
+<p class="lead">Published and accepted work first, then manuscripts in preparation. Statuses are current as of December 2026.</p>
+<div class="filters" role="group" aria-label="Filter by status">
+<button id="f-all" data-f="all" aria-pressed="true">All</button>
+<button id="f-pub" data-f="pub" aria-pressed="false">Published or accepted</button>
+<button id="f-prep" data-f="prep" aria-pressed="false">In preparation</button>
+</div>
+<div class="list" id="pubList"></div>
+</div></section>
+
+<style>
+.thesis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.thesis h3{font-size:22px;margin-bottom:10px}
+.thesis p{color:var(--mute);margin:0 0 14px}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;align-items:center;font-size:14px}
+.bar div{height:28px;border-radius:6px;background:var(--line);display:flex;align-items:center;padding-left:10px;color:var(--ink);font-size:13px}
+.bar.best div{background:var(--acc);color:#00342d;font-weight:600}
+.armfig-unused{display:flex;gap:16px;align-items:center;margin:0 0 24px;background:#002a24;border:1px solid var(--line);border-radius:12px;padding:12px}
+.armfig img{width:120px;height:160px;object-fit:cover;border-radius:8px;border:1px solid var(--acc)}
+.armfig b{display:block;font-family:"Inter Tight";font-size:17px}
+.armfig span{color:var(--mute);font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px;margin-top:22px}
+.facts div{border-top:2px solid var(--acc);padding-top:10px}
+.facts b{display:block;font-family:"Inter Tight";font-size:28px;color:var(--ink)}
+.facts span{font-size:13px;color:var(--mute)}
+@media(max-width:860px){.thesis{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.gal{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto auto;gap:12px;margin-bottom:28px}
+.gal a{position:relative;display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#001f1a;text-decoration:none;color:var(--ink)}
+.gal a:first-child{grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.gal a:hover img{transform:scale(1.05)}
+.gal a:hover,.gal a:focus-visible{border-color:var(--acc)}
+.gal span{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(0,42,36,.9);border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.35}
+.gal span b{display:block;font-size:14px}
+.gal a:nth-child(2) img,.gal a:nth-child(3) img{aspect-ratio:4/3}
+.vis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+.vis a.shot{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.vis a.shot img{width:100%;display:block}
+.vis .facts{margin-top:14px}
+@media(max-width:860px){.vis{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.gal{grid-template-columns:minmax(0,1fr)}.gal a:first-child{grid-row:auto}.gal a:first-child img{aspect-ratio:3/4}}
+</style>
+<section id="thesis" style="background:var(--bg2)"><div class="wrap">
+<h2 class="rv">Thesis: a robotic arm that takes orders in Bengali</h2>
+<p class="lead rv">"Vision-Based Voice and Text Command Control of a Robotic Arm Using Natural Language Processing", RUET Mechatronics, Aug 2025 to Jul 2026, defended on 22 July 2026. Supervisor: Md. Robiul Islam, Assistant Professor. Co-author: Krisna Chandra Paul.</p>
+<div class="thesis">
+<div class="rv">
+<div class="gal">
+<a href="https://www.linkedin.com/feed/update/urn:li:activity:7455104644923531264/"><img src="img/arm_build.jpg" alt="The 5-DOF robotic arm with gripper mounted on its wheeled base" loading="lazy"><span><b>The prototype ↗</b>Pre-defence post</span></a>
+<a href="https://www.linkedin.com/feed/update/urn:li:activity:7506024694656122881/"><img src="img/defense.jpg" alt="Tanjim and Krisna holding the robot after the thesis defence" loading="lazy"><span><b>Defended ↗</b>22 July 2026</span></a>
+<a href="https://www.linkedin.com/feed/update/urn:li:activity:7487192405142581248/"><img src="img/night.jpg" alt="Testing the robot the night before the defence" loading="lazy"><span><b>Night before ↗</b>Final integration test</span></a>
+</div>
+<h3>The problem</h3>
+<p>Most voice-controlled robots expect English. Bangladeshi users mix Bengali and English in the same sentence, and off-the-shelf models handle that poorly.</p>
+<h3>What we built</h3>
+<p>A full pipeline: the BengaliRoboNLP command dataset, MuRIL for intent and object parsing, Google ASR for live speech, YOLOv11m for detection, MiDaS v3.1 for depth, and an ESP32 driving a 5-DOF arm and a 4-wheel base. Voice and text modes share one control loop.</p>
+<div class="facts">
+<div><b class="ct" data-n="1872">1,872</b><span>utterances in the custom dataset</span></div>
+<div><b class="ct" data-n="24">24</b><span>speakers recorded</span></div>
+<div><b class="ct" data-n="9">9</b><span>NLU models benchmarked</span></div>
+</div>
+</div>
+<div class="rv">
+<h3>Models compared on the same data</h3>
+<p>Rule-based and classical baselines against seven transformers. MuRIL gave the best result (F1 about 0.93), so it runs in the deployed system.</p>
+<div class="bars" id="modelBars"></div>
+</div>
+</div>
+<div class="vis rv">
+<a class="shot" href="https://www.linkedin.com/feed/update/urn:li:activity:7453143523480215552/"><img src="img/yolo_metrics.jpg" alt="Bar chart comparing precision, recall, mAP@50 and mAP@50-95 for four YOLO models" loading="lazy"></a>
+<div>
+<h3>Vision module: four YOLO models on a custom dataset</h3>
+<p>Annotated in Roboflow and trained YOLOv5m, YOLOv8n, YOLOv8s and YOLOv11m with tuned hyperparameters. YOLOv11m gave the best balance of accuracy and robustness, so it runs on the robot.</p>
+<div class="facts">
+<div><b>≈0.98</b><span>mAP@50, YOLOv11m</span></div>
+<div><b>≈0.68</b><span>mAP@50-95</span></div>
+<div><b>0.97–0.98</b><span>precision and recall</span></div>
+</div>
+<p style="margin-top:14px"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7453143523480215552/">Read the LinkedIn post ↗</a></p>
+</div>
+</div>
+</div></section>
+
+<style>
+.film{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0d0f0e}
+.fstage{position:relative;aspect-ratio:16/9;background:#c9c4ba url(img/arm_build.jpg) center/cover}
+.film.ready .fstage{background:#c9c4ba}
+.fstage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.fhud{position:absolute;left:14px;top:14px;max-width:min(62%,460px);display:grid;gap:6px;pointer-events:none}
+.fhud b{font:600 13px "JetBrains Mono",ui-monospace,monospace;color:#00342d;background:var(--acc);border-radius:6px;padding:4px 10px;justify-self:start}
+.fhud p{margin:0;font-size:14px;line-height:1.4;color:#fff;background:rgba(0,30,26,.78);border-radius:8px;padding:8px 12px;backdrop-filter:blur(4px)}
+.fsay{position:absolute;left:14px;bottom:62px;max-width:70%;font:600 clamp(14px,2vw,20px)/1.3 Inter,"Noto Sans Bengali",sans-serif;color:#00342d;background:#fff;border-radius:16px 16px 16px 4px;padding:10px 16px;box-shadow:0 6px 24px rgba(0,0,0,.25);transition:opacity .4s,transform .4s}
+.fwave{position:absolute;left:14px;bottom:16px;height:38px;display:flex;gap:3px;align-items:center;padding:0 10px;background:rgba(0,30,26,.78);border-radius:10px;transition:opacity .4s}
+.fwave i{width:4px;height:30px;background:var(--acc);border-radius:2px;transform-origin:center}
+.fnlu{position:absolute;right:14px;top:14px;display:grid;grid-template-columns:auto auto;gap:4px 12px;font:13px "JetBrains Mono",ui-monospace,monospace;color:#e6f5c8;background:rgba(0,30,26,.86);border:1px solid var(--acc);border-radius:10px;padding:10px 14px;transition:opacity .4s,transform .4s}
+.fnlu b{grid-column:1/-1;color:var(--acc);font-weight:600}.fnlu span{color:#b4d2c4}.fnlu em{font-style:normal;color:#fff}
+.fser{position:absolute;right:14px;bottom:16px;display:grid;gap:4px;font:12px "JetBrains Mono",ui-monospace,monospace;color:#b4d2c4;background:rgba(0,30,26,.86);border:1px solid #ff6f59;border-radius:10px;padding:10px 14px;transition:opacity .4s,transform .4s}
+.fser code{font-size:15px;color:#fff}
+[data-on="0"]{opacity:0;transform:translateY(6px)}[data-on="1"]{opacity:1}
+.fctl{display:flex;gap:12px;align-items:center;padding:10px 14px;background:var(--bg2);border-top:1px solid var(--line)}
+.fctl button{font:600 14px Inter,sans-serif;min-height:44px;min-width:84px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:#00342d;cursor:pointer}
+.ftrack{flex:1;height:10px;border-radius:5px;background:#00342d;cursor:pointer;position:relative;min-height:10px}
+.ftrack div{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--acc)}
+.fchips{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;background:#002a24;border-top:1px solid var(--line)}
+.fchips button{flex:none;font:500 13px "JetBrains Mono",ui-monospace,monospace;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}
+.fchips button[aria-current=step]{border-color:var(--acc);color:var(--acc)}
+.fnote{color:var(--mute);font-size:13px;margin:12px 0 0}
+.fcap2{display:none;margin:0;padding:10px 14px;font-size:14px;color:var(--ink);background:#002a24;border-top:1px solid var(--line)}
+@media(max-width:640px){.fnlu{display:none}.fhud{left:8px;top:8px}.fhud p{display:none}.fhud b{font-size:11px}.fsay{left:8px;bottom:40px;font-size:12px;padding:6px 10px;max-width:86%}.fwave{left:8px;bottom:8px;height:26px}.fwave i{height:18px;width:3px}.fser{right:8px;bottom:8px;padding:6px 8px}.fser span{display:none}.fser code{font-size:11px}.fcap2{display:block}}
+</style>
+<section id="cgi"><div class="wrap">
+<h2>Thesis in motion: a CGI walkthrough</h2>
+<p class="lead">One command, end to end. The robot hears a Bengali-English command, understands it, finds the object, and picks and places it. Press a stage to jump to it.</p>
+<div class="film" id="film">
+<div class="fstage" role="img" aria-label="CGI animation: the thesis robot hears a code-switched command, detects a red cube, picks it up with its gear-driven gripper and places it in a blue container.">
+<div class="fhud"><b id="fStep">1 · Bilingual voice command</b><p id="fCap">User speaks a Bengali-English code-switched command.</p></div>
+<div class="fsay" id="fSay" data-on="1">🎙 listening…</div>
+<div class="fwave" id="fWave" data-on="1"></div>
+<div class="fnlu" id="fNlu" data-on="0"></div>
+<div class="fser" id="fSer" data-on="0"></div>
+</div>
+<p class="fcap2" id="fCap2" aria-live="polite"></p>
+<div class="fctl"><button type="button" id="fPlay" aria-pressed="true">Pause</button><div class="ftrack" id="fTrack" role="progressbar" aria-label="Animation progress"><div id="fBar"></div></div></div>
+<div class="fchips" id="fChips"></div>
+</div>
+<p class="fnote">Real-time CGI with rigid-body physics (the released cube falls, bounces and settles in the container), suspension and arm follow-through springs, depth of field and bloom. Built from the thesis design: 5-DoF 3D-printed PLA arm with MG996R/SG90 servos, gear-driven parallel gripper, plywood 4-wheel base with 300 RPM DC motors and two L298N drivers, webcam, ESP32 on USB serial at 115200 baud, and LiPo power. The serial line follows the thesis protocol (INTENT,PARAM1,PARAM2). Timings are illustrative.</p>
+</div></section>
+
+<style>
+.pfil{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.pfil button{font:500 14px "JetBrains Mono",ui-monospace,monospace;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:#002a24;color:var(--mute);cursor:pointer}
+.pfil button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+.pfil button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.projs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+.proj{background:#002a24;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.proj:hover{border-color:var(--acc);transform:translateY(-2px)}
+.proj .ph{position:relative;aspect-ratio:16/9;background:#001f1a;overflow:hidden;border-bottom:1px solid var(--line)}
+.h3d{position:absolute;inset:0;cursor:grab;background:#012820}
+.h3d.grab{cursor:grabbing}
+.h3d canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.h3d.on3d>svg{display:none}
+.h3d .hint{display:none;position:absolute;left:8px;bottom:8px;z-index:1;font:10px "JetBrains Mono",ui-monospace,monospace;color:#e6f5c8;background:rgba(0,42,36,.8);border:1px solid var(--line);border-radius:5px;padding:2px 6px;pointer-events:none}
+.h3d.on3d .hint{display:block}
+.proj .ph .pv{position:absolute;inset:0}
+.proj .ph .pv[hidden]{display:none}
+.proj .ph{aspect-ratio:auto!important;overflow:visible!important}
+.proj .ph .stage{position:relative;aspect-ratio:16/9;overflow:hidden}
+.proj .ph .mt{display:flex;gap:4px;padding:6px 8px;background:var(--bg2);border-top:1px solid var(--line)}
+.proj .ph .mt button{font:600 12px "JetBrains Mono",ui-monospace,monospace;min-height:40px;flex:1;padding:0 10px;border:0;border-radius:7px;background:transparent;color:var(--mute);cursor:pointer}
+.proj .ph .mt button[aria-selected=true]{background:var(--acc);color:#00342d}
+.proj .ph .mt button:focus-visible{outline:2px solid var(--lime)}
+.a-belt{animation:belt 1s linear infinite}@keyframes belt{to{stroke-dashoffset:-24}}
+.a-slide{animation:slide 7s linear infinite}@keyframes slide{from{transform:translateX(-80px)}to{transform:translateX(140px)}}
+.a-ok{stroke:#c6f36b;animation:blink 1.4s infinite}.a-bad{stroke:#ff6f59;animation:blink .7s infinite}
+.a-blink{animation:blink 1.2s ease-in-out infinite}@keyframes blink{50%{opacity:.2}}
+.a-swing{animation:swing 3.5s ease-in-out infinite}@keyframes swing{0%,55%,100%{transform:rotate(0)}65%,85%{transform:rotate(-38deg)}}
+.a-dash{animation:dash 1.2s linear infinite}@keyframes dash{to{stroke-dashoffset:-24}}
+.a-ping{transform-box:fill-box;transform-origin:center;animation:ping 1.6s ease-out infinite}@keyframes ping{from{transform:scale(.4);opacity:1}to{transform:scale(2.6);opacity:0}}
+.a-rock{transform-box:view-box;animation:rock 2.4s ease-in-out infinite}@keyframes rock{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.a-spin{transform-box:fill-box;transform-origin:center;animation:spin 1.6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.a-scroll{animation:scroll 3s linear infinite}@keyframes scroll{to{transform:translateX(-126px)}}
+.a-scroll2{animation:scroll2 5s linear infinite}@keyframes scroll2{to{transform:translateX(-150px)}}
+.a-drive{animation:drive 4s ease-in-out infinite}@keyframes drive{0%,100%{transform:translateX(0)}50%{transform:translateX(140px)}}
+.a-bob{animation:bob 1s ease-in-out infinite}@keyframes bob{50%{transform:translate(4px,-4px)}}
+.a-trip{transform-box:view-box;animation:trip 5s ease-in-out infinite}@keyframes trip{0%,40%,100%{transform:rotate(14deg)}48%,90%{transform:rotate(-22deg)}}
+.a-node{animation:node 1.8s ease-in-out infinite}@keyframes node{50%{fill:#c6f36b}}
+.a-type{transform-box:fill-box;transform-origin:left;animation:type 2.4s ease-in-out infinite}@keyframes type{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.a-flow{animation:flow2 4s ease-in-out infinite}@keyframes flow2{0%,100%{transform:translateX(0);opacity:1}50%{transform:translateX(46px);opacity:.4}}
+.a-bar{transform-box:fill-box;transform-origin:left;animation:bar 3s ease-in-out infinite}@keyframes bar{0%,100%{transform:scaleX(.15)}50%{transform:scaleX(1)}}
+.a-pop{transform-box:fill-box;transform-origin:center;animation:pop 2.6s ease-in-out infinite}@keyframes pop{0%,100%{opacity:1}50%{opacity:.75}}
+.proj .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.proj .ph svg{width:100%;height:100%;display:block}
+.proj .ph .pv img{width:100%;height:100%;object-fit:cover;display:block}
+.proj .ph .tag{position:absolute;right:8px;bottom:8px;font:10px "JetBrains Mono",ui-monospace,monospace;color:#00342d;background:rgba(230,245,200,.85);border-radius:5px;padding:2px 6px}
+.fl,.fl path{stroke-dasharray:7 5;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+.links a:hover,.links a:focus-visible{border-color:var(--acc);color:var(--acc)}
+.proj h3 a{color:inherit;text-decoration:none}.proj h3 a:hover{color:var(--acc)}
+.bd{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px}
+.bd svg{width:100%;height:auto;display:block;max-width:420px;margin:0 auto}
+.bd .nd{cursor:pointer;outline:none}
+.bd .nd rect{transition:fill .25s,stroke .25s}
+.bd .nd.on rect,.bd .nd:hover rect,.bd .nd:focus rect{fill:#0f6a5b;stroke:#c6f36b}
+.how{border:1px solid var(--line);border-radius:10px;background:#002a24}
+.how summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 14px;font-weight:600;font-size:14px;color:var(--acc);list-style:none}
+.how summary::before{content:"+";font:700 16px "JetBrains Mono",monospace;margin-right:10px;transition:transform .2s}
+.how[open] summary::before{transform:rotate(45deg)}
+.how ol{margin:0;padding:0 14px 14px 36px;color:var(--mute);font-size:14px;display:grid;gap:8px}
+.how li{padding:4px 6px;border-radius:6px;cursor:default;outline:none}
+.how li::marker{color:var(--acc);font-weight:700}
+.how li.on,.how li:hover,.how li:focus{background:var(--bg2);color:var(--ink)}
+.bd small{display:block;font:11px "JetBrains Mono",ui-monospace,monospace;color:var(--mute);padding:2px 4px 0}
+.proj .tb{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--bg2);border-bottom:1px solid var(--line);font:12px "JetBrains Mono",ui-monospace,monospace;color:var(--mute)}
+.proj .tb i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.proj .tb i:first-child{background:var(--coral)}.proj .tb i:nth-child(2){background:var(--acc)}
+.proj .tb span{margin-left:auto;color:var(--lime)}
+.proj .in{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.proj h3{font-size:20px}
+.proj p{margin:0;color:var(--mute);font-size:15px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:12px "JetBrains Mono",ui-monospace,monospace}
+.flow b{font-weight:400;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:4px 8px;color:var(--ink)}
+.flow em{font-style:normal;color:var(--acc)}
+.kpi{display:flex;flex-wrap:wrap;gap:18px}
+.kpi div b{display:block;font-family:"Inter Tight";font-size:26px;color:var(--acc);line-height:1.1}
+.kpi div span{font-size:12px;color:var(--mute)}
+.tech{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tech span{font:12px "JetBrains Mono",ui-monospace,monospace;color:var(--lime);border:1px dashed var(--line);border-radius:4px;padding:3px 8px}
+.proj .org{font-size:13px;color:var(--mute)}
+</style>
+<section id="projects"><div class="wrap">
+<h2>Engineering projects, built and tested on hardware</h2>
+<p class="lead">From a battle bot in first year to vision-guided sorting lines and farm IoT. Each card shows its signal flow with a live pulse, and a step-by-step working principle. Tap any stage to jump to its step.</p>
+<div class="pfil" role="group" aria-label="Filter projects">
+<button id="p-all" data-p="all" aria-pressed="true">all</button>
+<button id="p-vision" data-p="vision" aria-pressed="false">vision</button>
+<button id="p-embedded" data-p="embedded" aria-pressed="false">embedded</button>
+<button id="p-control" data-p="control" aria-pressed="false">control / dsp</button>
+<button id="p-ai" data-p="ai" aria-pressed="false">nlp / ai</button>
+</div>
+<div class="projs" id="projGrid"></div>
+</div></section>
+
+<style>
+.repos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.repo{display:block;text-decoration:none;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:18px;min-height:44px}
+.repo:hover,.repo:focus-visible{border-color:var(--acc)}
+.repo b{font-family:"Inter Tight";font-size:16px;display:block;margin-bottom:6px;overflow-wrap:anywhere}
+.repo span{color:var(--mute);font-size:14px;display:block}
+.repo i{font:normal 12px "JetBrains Mono",ui-monospace,monospace;color:var(--acc);display:block;margin-top:10px}
+</style>
+<section id="code"><div class="wrap">
+<h2>Open code and benchmarks</h2>
+<p class="lead">Public repositories on GitHub, each a reproducible experiment with its notebook and results.</p>
+<div class="repos" id="repoGrid"></div>
+</div></section>
+
+<style>
+.methods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px}
+.methods h3{font-size:16px;color:var(--acc);margin-bottom:10px}
+.methods ul{margin:0;padding:0;list-style:none;color:var(--mute);font-size:15px}
+.methods li{padding:6px 0;border-bottom:1px solid var(--line)}
+</style>
+<section id="methods"><div class="wrap">
+<h2>Methods and tools I work with</h2>
+<p class="lead">Comfortable across the stack, from training a transformer to wiring a PLC.</p>
+<div class="methods" id="methodGrid"></div>
+</div></section>
+
+<style>
+.xp{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,48px)}
+.tl2{list-style:none;margin:0;padding:0;position:relative}
+.tl2::before{content:"";position:absolute;left:19px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--acc),var(--line))}
+.tl2 li{position:relative;padding:0 0 20px 56px}
+.tl2 .ic{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:10px;background:var(--bg2);border:1px solid var(--acc);display:grid;place-items:center}
+.tl2 .ic svg{width:22px;height:22px}
+.tl2 a.card{display:block;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}
+.tl2 a.card:hover,.tl2 a.card:focus-visible{border-color:var(--acc);transform:translateX(4px)}
+.tl2 b{display:block;font-family:"Inter Tight";font-size:17px}
+.tl2 .org{color:var(--lime);font-size:14px}
+.tl2 .when{display:block;font:12px "JetBrains Mono",ui-monospace,monospace;color:var(--mute);margin:4px 0}
+.tl2 p{margin:0;color:var(--mute);font-size:14px}
+.aw{display:grid;gap:14px;align-content:start}
+.aw a{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#0a5247,#002a24);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--ink);text-decoration:none;transition:border-color .2s}
+.aw a:hover,.aw a:focus-visible{border-color:var(--acc)}
+.aw svg{width:48px;height:48px;flex:none}
+.aw b{display:block;font-family:"Inter Tight";font-size:18px}
+.aw span{color:var(--mute);font-size:14px}
+@media(max-width:860px){.xp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="experience"><div class="wrap">
+<h2 class="rv">Experience and honours</h2>
+<p class="lead rv">Industry training, IoT engineering and student leadership. Each entry links to my LinkedIn profile.</p>
+<div class="xp">
+<ol class="tl2" id="xpList"></ol>
+<div class="aw rv">
+<h3 style="font-size:18px;margin-bottom:4px">Honours</h3>
+<a href="https://www.linkedin.com/in/tanjim-samad-swapnil-73338a239/details/honors/"><svg viewBox="0 0 48 48"><path d="M24 4l6 12 13 2-9.5 9 2.3 13L24 34l-11.8 6 2.3-13L5 18l13-2z" fill="none" stroke="#c6f36b" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="22" r="5" fill="#ff6f59"/></svg><div><b>Technical Scholarship ↗</b><span>Awarded by RUET · Aug 2026</span></div></a>
+<a href="https://www.linkedin.com/in/tanjim-samad-swapnil-73338a239/details/honors/"><svg viewBox="0 0 48 48"><path d="M14 6h20v10a10 10 0 01-20 0z" fill="none" stroke="#c6f36b" stroke-width="2.5"/><path d="M14 10H6c0 8 4 10 8 10M34 10h8c0 8-4 10-8 10M24 26v8M16 42h16M19 34h10v8H19z" fill="none" stroke="#c6f36b" stroke-width="2.5"/><circle cx="24" cy="14" r="3" fill="#ff6f59"/></svg><div><b>Semifinalist, Robo Wrestling ↗</b><span>Robotic Society of RUET and MTE Dept · Jul 2022</span></div></a>
+<a href="https://www.linkedin.com/in/tanjim-samad-swapnil-73338a239/"><svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="4" fill="none" stroke="#c6f36b" stroke-width="2.5"/><path d="M6 18h36" stroke="#c6f36b" stroke-width="2.5"/><circle cx="16" cy="28" r="4" fill="#ff6f59"/><path d="M24 26h12M24 31h8" stroke="#e6f5c8" stroke-width="2.5"/></svg><div><b>512 followers on LinkedIn ↗</b><span>Posts on robotics, AI and automation</span></div></a>
+</div>
+</div>
+</div></section>
+
+<style>
+.edu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.edu h3{font-size:20px;margin-bottom:16px}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 22px 22px}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.tl li:first-child::before{background:var(--acc)}
+.tl b{display:block;font-size:16px}
+.tl span{display:block;color:var(--mute);font-size:14px}
+.tl em{font-style:normal;color:var(--lime);font-size:14px}
+.ints{display:grid;gap:14px}
+.ints div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.ints b{display:block;color:var(--acc);font-size:15px;margin-bottom:8px}
+.ints p{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.ints p span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--ink)}
+@media(max-width:860px){.edu{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="education"><div class="wrap">
+<h2>Education and research interests</h2>
+<p class="lead">A mechatronics training that covers mechanics, electronics, control and software, and the questions I want to pursue in a PhD.</p>
+<div class="edu">
+<div>
+<h3>Education</h3>
+<ol class="tl" id="eduList"></ol>
+</div>
+<div>
+<h3>What I want to work on next</h3>
+<div class="ints" id="intList"></div>
+</div>
+</div>
+</div></section>
+
+<style>
+.feed{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.feed a{flex:0 0 min(300px,80%);scroll-snap-align:start;background:#002a24;border:1px solid var(--line);border-radius:14px;overflow:hidden;color:var(--ink);text-decoration:none;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.feed a:hover,.feed a:focus-visible{border-color:var(--acc);transform:translateY(-3px)}
+.feed img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#fff}
+.feed div{padding:14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.feed b{font-family:"Inter Tight";font-size:16px;line-height:1.3}
+.feed p{margin:0;color:var(--mute);font-size:14px}
+.feed time{margin-top:auto;font:12px "JetBrains Mono",ui-monospace,monospace;color:var(--acc)}
+.fnav{display:flex;gap:8px;margin-bottom:16px}
+.fnav button{font:inherit;min-width:44px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:18px}
+.fnav button:hover,.fnav button:focus-visible{border-color:var(--acc);color:var(--acc)}
+</style>
+<section id="posts"><div class="wrap">
+<h2 class="rv">From my LinkedIn</h2>
+<p class="lead rv">Milestones and build notes, straight from my posts. Each card opens the original post.</p>
+<div class="fnav"><button id="fPrev" aria-label="Previous posts">←</button><button id="fNext" aria-label="Next posts">→</button></div>
+<div class="feed" id="feed"></div>
+</div></section>
+
+<style>
+.contact{background:var(--bg2)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px;align-items:center}
+.contact p{color:var(--mute);margin:12px 0 0;max-width:60ch}
+footer{padding:24px 0;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="contact" class="contact"><div class="wrap">
+<div>
+<h2>Looking for a funded PhD or research position</h2>
+<p>I am seeking PhD, research assistant and lecturer roles in robotics, embedded intelligence, multilingual NLP for human-robot interaction, or applied computer vision. I would be glad to discuss how my work could fit your lab.</p>
+</div>
+<div class="cta" style="margin:0"><a class="p" href="https://www.linkedin.com/in/tanjim-samad-swapnil-73338a239/">LinkedIn profile</a><a class="s" href="https://github.com/tanjimsamad">github.com/tanjimsamad</a></div>
+</div></section>
+<footer><div class="wrap">Tanjim Samad Swapnil · Rajshahi University of Engineering and Technology, Bangladesh</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const themes=[
+['Multilingual NLP for robots','Understanding Bengali, English and code-switched commands with fine-tuned transformers such as MuRIL, BanglaBERT and XLM-RoBERTa.'],
+['Efficient computer vision','Lightweight YOLO, CNN and vision transformer models for agriculture, waste sorting, packaging defects and medical images.'],
+['Learning-based control','Curriculum-guided reinforcement learning (PPO in Isaac Lab) for bipedal locomotion, and closed-loop control on embedded hardware.'],
+['Structures and energy systems','Optimization of water-lily-inspired metamaterials, and a review of virtual power plants, storage and security.']
+];
+const ic=[
+'<svg viewBox="0 0 64 64"><rect x="6" y="14" width="34" height="22" rx="6" fill="none" stroke="#c6f36b" stroke-width="3"/><path d="M14 36l-4 10 12-10" fill="none" stroke="#c6f36b" stroke-width="3"/><text x="23" y="30" text-anchor="middle" font-size="12" fill="#e6f5c8">অ A</text><path d="M44 30h6l4-8v24l-4-8h-6z" fill="#ff6f59"/></svg>',
+'<svg viewBox="0 0 64 64"><path d="M8 32s10-16 24-16 24 16 24 16-10 16-24 16S8 32 8 32z" fill="none" stroke="#c6f36b" stroke-width="3"/><circle cx="32" cy="32" r="8" fill="#ff6f59"/><rect x="4" y="4" width="14" height="14" fill="none" stroke="#e6f5c8" stroke-width="2"/><rect x="46" y="46" width="14" height="14" fill="none" stroke="#e6f5c8" stroke-width="2"/></svg>',
+'<svg viewBox="0 0 64 64"><path d="M6 44c8 0 8-24 16-24s8 24 16 24 8-14 14-14h6" fill="none" stroke="#c6f36b" stroke-width="3"/><path d="M6 32h52" stroke="#1f6b5f" stroke-width="2" stroke-dasharray="4 4"/><circle cx="52" cy="30" r="5" fill="#ff6f59"/></svg>',
+'<svg viewBox="0 0 64 64"><path d="M32 6l22 13v26L32 58 10 45V19z" fill="none" stroke="#c6f36b" stroke-width="3"/><path d="M32 6v52M10 19l44 26M54 19L10 45" stroke="#1f6b5f" stroke-width="2"/><path d="M36 22l-8 12h8l-6 12" fill="none" stroke="#ff6f59" stroke-width="3"/></svg>'];
+document.getElementById('themeGrid').innerHTML=themes.map((t,i)=>`<div class="theme"><div class="ti">${ic[i]}<span class="n">0${i+1}</span></div><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p></div>`).join('');
+
+const pubs=[
+{s:'pub',l:'Accepted, oral',t:'MuRIL-based understanding of code-switched Bengali-English robotic commands',d:'Fine-tuned multilingual transformer for intent and object parsing in a voice and text controlled robot.',m:'IEEE ICCIT 2026, Cox\'s Bazar, Paper ID 2799'},
+{s:'pub',l:'Published',t:'Property evaluation and structural optimization of Nymphaea nouchali-inspired metamaterials',d:'Bio-inspired metamaterial structures modelled on the water lily, evaluated for their properties and optimized in design.',m:'ICME 2025, BUET · With Sanjidul Islam and Nafiz Ahmed · SSRN, Feb 2026',u:'https://doi.org/10.2139/ssrn.6200618',ul:'DOI 10.2139/ssrn.6200618'},
+{s:'prep',l:'In preparation',t:'Vision-based voice and text command control of a robotic arm',d:'Journal version of the full thesis system: dataset, nine-model NLU benchmark, perception pipeline and hardware results.',m:'Journal manuscript · Based on undergraduate thesis',u:'https://www.linkedin.com/in/tanjim-samad-swapnil-73338a239/details/projects/',ul:'LinkedIn project'},
+{s:'prep',l:'In preparation',t:'Curriculum-guided PPO for bipedal locomotion',d:'Reinforcement learning with a staged curriculum, trained in NVIDIA Isaac Lab.',m:'Journal manuscript · Co-author'},
+{s:'prep',l:'In revision',t:'Virtual power plants: storage and security, a review',d:'A 31-page review covering about 170 references on virtual power plant architecture, storage and cybersecurity.',m:'Review article · Under revision'},
+{s:'prep',l:'In preparation',t:'Tomato ripeness detection from UAV imagery with YOLOv11n',d:'Lightweight detector for ripeness classes in aerial field images.',m:'Journal manuscript'},
+{s:'prep',l:'In preparation',t:'Nymphaea-inspired cellular metamaterials',d:'Bio-inspired cellular structures modelled on the water lily. Manuscript complete.',m:'Journal manuscript · With Nafiz Ahmed'},
+{s:'prep',l:'In correction',t:'Ovarian cyst detection from ultrasound images',d:'Comparison of SVM, CNN and ResNet-152V2 classifiers for ultrasound cyst detection.',m:'Journal manuscript · Co-author',u:'https://github.com/tanjimsamad/ovarian-cyst-ultrasound-classification',ul:'Related code on GitHub'},
+{s:'prep',l:'Being rewritten',t:'Vision-based printing defect detection and sorting',d:'YOLOv11 detection of packaging print defects linked to an automatic sorting mechanism.',m:'Conference paper, revising after review',u:'https://github.com/tanjimsamad/Vision-Based-Printing-Defect-Detection-Sorting',ul:'GitHub repo'}
+];
+const list=document.getElementById('pubList');
+const draw=f=>{list.innerHTML=pubs.filter(p=>f==='all'||p.s===f).map(p=>`<article class="item"><span class="st ${p.s==='pub'?(p.l==='Published'?'pub':'acc'):'prep'}">${esc(p.l)}</span><div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="meta">${esc(p.m)}${p.u?` · <a href="${esc(p.u)}">${esc(p.ul||'Link')} ↗</a>`:''}</div></div></article>`).join('')};
+draw('all');
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.f)}));
+
+const models=['Rule-based','TF-IDF + LR','DistilBERT','XtremeDistil','mBERT','BanglaBERT','XLM-RoBERTa','mDeBERTa-v3','MuRIL'];
+document.getElementById('modelBars').innerHTML=models.map(m=>`<div class="bar${m==='MuRIL'?' best':''}"><span>${esc(m)}</span><div>${m==='MuRIL'?'selected, F1 ≈ 0.93':'compared'}</div></div>`).join('');
+
+
+const diag=(n,lp,id)=>{const W=340,x0=14,bw=244,bh=58,pitch=86,H=n.length*pitch-28+16;const wrap=(t,m)=>{const o=[''];t.split(' ').forEach(w=>{const c=o[o.length-1];(c+' '+w).trim().length<=m?o[o.length-1]=(c+' '+w).trim():o.push(w)});return o.slice(0,2)};let g='',path=`M${x0+bw/2} 8`;n.forEach((d,i)=>{const y=8+i*pitch,last=i===n.length-1,first=i===0,ln=wrap(d[1],42);path+=` V${y+bh}`;g+=`<g class="nd" data-i="${i}" tabindex="0" role="button" aria-label="${esc(d[0])}: ${esc(d[1])}"><rect x="${x0}" y="${y}" width="${bw}" height="${bh}" rx="12" fill="${first||last?'#0a5247':'#002a24'}" stroke="${last?'#ff6f59':first?'#c6f36b':'#1f6b5f'}" stroke-width="1.5"/><circle cx="${x0+20}" cy="${y+bh/2}" r="11" fill="${last?'#ff6f59':'#c6f36b'}"/><text x="${x0+20}" y="${y+bh/2+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#00342d" font-family="JetBrains Mono,monospace">${i+1}</text><text x="${x0+40}" y="${y+(ln.length>1?20:25)}" font-size="13" font-weight="600" fill="#eef8e4" font-family="Inter,sans-serif">${esc(d[0])}</text>${ln.map((l,k)=>`<text x="${x0+40}" y="${y+(ln.length>1?36:42)+k*13}" font-size="11" fill="#b4d2c4" font-family="Inter,sans-serif">${esc(l)}</text>`).join('')}</g>`;if(!last){const ay=y+bh,by=y+pitch;g+=`<path class="fl" d="M${x0+bw/2} ${ay+2}V${by-5}" stroke="#c6f36b" stroke-width="2" marker-end="url(#ah${id})"/><text x="${x0+bw/2+10}" y="${ay+18}" font-size="10" fill="#e6f5c8" font-family="JetBrains Mono,monospace">${esc(d[2])}</text>`}});if(lp){const yt=8+bh/2,yb=8+(n.length-1)*pitch+bh/2,xr=W-14;g+=`<path class="fl" d="M${x0+bw+2} ${yb}H${xr-12}Q${xr} ${yb} ${xr} ${yb-12}V${yt+12}Q${xr} ${yt} ${xr-12} ${yt}H${x0+bw+6}" fill="none" stroke="#ff6f59" stroke-width="2" marker-end="url(#ahr${id})"/><text transform="translate(${xr+8} ${(yt+yb)/2}) rotate(90)" text-anchor="middle" font-size="10" fill="#ff6f59" font-family="JetBrains Mono,monospace">${esc(lp)}</text>`}const dot=rmq?'':`<circle r="5" fill="#e6f5c8"><animateMotion dur="${n.length*0.9}s" repeatCount="indefinite" path="${path}"/></circle><circle r="9" fill="#c6f36b" opacity=".25"><animateMotion dur="${n.length*0.9}s" repeatCount="indefinite" path="${path}"/></circle>`;return `<svg viewBox="0 0 ${W+(lp?14:0)} ${H}" role="img" aria-label="Signal flow: ${esc(n.map(d=>d[0]).join(' to '))}"><defs><marker id="ah${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c6f36b"/></marker><marker id="ahr${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff6f59"/></marker></defs>${g}${dot}</svg>`};
+const rmq=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const covers={
+volt:`<svg viewBox="0 0 480 270" role="img" aria-label="Voltage waveform with a surge clipped by the protector"><rect width="480" height="270" fill="#002a24"/><g stroke="#1f6b5f" stroke-width="1">${[...Array(12)].map((_,i)=>`<path d="M${i*40} 0V270"/>`).join('')}${[...Array(7)].map((_,i)=>`<path d="M0 ${i*40+15}H480"/>`).join('')}</g><path d="M0 135${[...Array(48)].map((_,i)=>{const x=i*10+10,y=135-Math.sin(i/2.2)*(i>20&&i<28?95:45);return ` L${x} ${Math.max(y,70).toFixed(1)}`}).join('')}" fill="none" stroke="#c6f36b" stroke-width="3"/><path d="M0 70H480" stroke="#ff6f59" stroke-width="2" stroke-dasharray="8 6"/><text x="12" y="62" fill="#ff6f59" font-family="JetBrains Mono,monospace" font-size="13">TRIP THRESHOLD</text><rect x="200" y="40" width="88" height="200" fill="#ff6f59" opacity=".12"/><text x="244" y="258" fill="#ff6f59" font-family="JetBrains Mono,monospace" font-size="12" text-anchor="middle">surge blocked</text><g transform="translate(372 150)"><rect width="88" height="64" rx="8" fill="#0a5247" stroke="#c6f36b"/><text x="44" y="30" text-anchor="middle" fill="#eef8e4" font-family="Inter Tight,sans-serif" font-weight="700" font-size="16">MCU</text><text x="44" y="48" text-anchor="middle" fill="#b4d2c4" font-family="JetBrains Mono,monospace" font-size="10">guard ON</text></g></svg>`,
+rag:`<svg viewBox="0 0 480 270" role="img" aria-label="Building code pages feeding a retrieval graph and a reasoning model"><rect width="480" height="270" fill="#002a24"/>${[0,1,2].map(i=>`<g transform="translate(${30+i*14} ${50+i*12})"><rect width="110" height="140" rx="6" fill="#0a5247" stroke="#1f6b5f"/>${[...Array(7)].map((_,j)=>`<rect x="14" y="${22+j*15}" width="${j%3?82:60}" height="5" rx="2" fill="#1f6b5f"/>`).join('')}</g>`).join('')}<text x="85" y="232" text-anchor="middle" fill="#e6f5c8" font-family="JetBrains Mono,monospace" font-size="12">BNBC 2020</text>${[[230,70],[260,150],[215,200],[300,100],[320,190]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#00463c" stroke="#c6f36b" stroke-width="2"/>`).join('')}<path d="M230 70L300 100L260 150L215 200M260 150L320 190M300 100L320 190" stroke="#1f6b5f" stroke-width="2" fill="none"/><path d="M180 130H205M335 135H360" stroke="#c6f36b" stroke-width="2"/><g transform="translate(362 95)"><rect width="100" height="80" rx="10" fill="#0a5247" stroke="#ff6f59"/><text x="50" y="36" text-anchor="middle" fill="#eef8e4" font-family="Inter Tight,sans-serif" font-weight="700" font-size="16">LLM</text><text x="50" y="56" text-anchor="middle" fill="#b4d2c4" font-family="JetBrains Mono,monospace" font-size="10">reason → answer</text></g></svg>`,
+nlp:`<svg viewBox="0 0 480 270" role="img" aria-label="Bengali tokens flowing through stacked transformer layers"><rect width="480" height="270" fill="#002a24"/>${['স্বাস্থ্য','পরামর্শ','বিশ্বাস','তথ্য'].map((t,i)=>`<g transform="translate(24 ${40+i*50})"><rect width="110" height="34" rx="17" fill="#0a5247" stroke="#1f6b5f"/><text x="55" y="22" text-anchor="middle" fill="#eef8e4" font-size="15" font-family="sans-serif">${t}</text></g>`).join('')}${[0,1,2,3,4].map(i=>`<rect x="${178+i*12}" y="${36+i*8}" width="130" height="${190-i*16}" rx="8" fill="#00463c" stroke="${i===4?'#c6f36b':'#1f6b5f'}" opacity="${.5+i*.12}"/>`).join('')}<text x="290" y="140" text-anchor="middle" fill="#e6f5c8" font-family="Inter Tight,sans-serif" font-weight="700" font-size="15">5 transformers</text><path d="M140 135H172M360 135H382" stroke="#c6f36b" stroke-width="2"/>${['High','Partial','None'].map((t,i)=>`<g transform="translate(386 ${82+i*40})"><rect width="76" height="28" rx="6" fill="${i===0?'#c6f36b':'#0a5247'}" stroke="#1f6b5f"/><text x="38" y="19" text-anchor="middle" fill="${i===0?'#00342d':'#eef8e4'}" font-family="JetBrains Mono,monospace" font-size="12">${t}</text></g>`).join('')}</svg>`
+};
+const G='#c6f36b',C='#ff6f59',L='#e6f5c8',M='#b4d2c4',D='#002a24',D2='#0a5247',LN='#1f6b5f';
+const bg=`<rect width="480" height="270" fill="${D}"/><g stroke="${LN}" stroke-width=".6" opacity=".6">${[...Array(16)].map((_,i)=>`<path d="M${i*30} 0V270"/>`).join('')}${[...Array(9)].map((_,i)=>`<path d="M0 ${i*30}H480"/>`).join('')}</g>`;
+const lbl=(x,y,t,c=M,a='start')=>`<text x="${x}" y="${y}" fill="${c}" font-family="JetBrains Mono,monospace" font-size="11" text-anchor="${a}">${t}</text>`;
+const chip=(x,y,w,h,t)=>`<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="4" fill="#0b3b8c" stroke="#3f7bd9"/>${[...Array(Math.floor(w/10))].map((_,i)=>`<rect x="${4+i*10}" y="-4" width="4" height="4" fill="#cfd8dc"/><rect x="${4+i*10}" y="${h}" width="4" height="4" fill="#cfd8dc"/>`).join('')}<text x="${w/2}" y="${h/2+4}" text-anchor="middle" fill="#e3f2fd" font-family="JetBrains Mono,monospace" font-size="10">${t}</text><circle cx="${w-7}" cy="7" r="2.5" fill="${G}" class="a-blink"/></g>`;
+const scenes={
+defect_sorter:()=>`${bg}
+<rect x="20" y="182" width="440" height="34" rx="17" fill="#1c2b29" stroke="${LN}"/>
+<path d="M36 199H444" stroke="#3a4f4b" stroke-width="20" stroke-dasharray="14 10" class="a-belt"/>
+<circle cx="37" cy="199" r="13" fill="#2b3d3a" stroke="${M}"/><circle cx="443" cy="199" r="13" fill="#2b3d3a" stroke="${M}"/>
+<g class="a-slide">${[0,140,280].map((x,i)=>`<g transform="translate(${x} 0)"><rect x="0" y="146" width="56" height="38" rx="3" fill="${i===1?'#f3e9d2':'#fafafa'}" stroke="#90a4ae"/><rect x="8" y="${i===1?156:154}" width="${i===1?30:40}" height="6" fill="${i===1?'#c9b48a':'#1565c0'}" transform="${i===1?'rotate(-8 20 158)':''}"/><rect x="8" y="166" width="28" height="4" fill="#90a4ae"/><rect x="-4" y="142" width="64" height="46" fill="none" stroke-width="2.5" class="${i===1?'a-bad':'a-ok'}"/></g>`).join('')}</g>
+<rect x="216" y="22" width="8" height="70" fill="#78909c"/><rect x="190" y="16" width="60" height="16" rx="3" fill="#78909c"/>
+<rect x="198" y="84" width="44" height="26" rx="6" fill="#263238" stroke="${M}"/><circle cx="220" cy="97" r="8" fill="#0d47a1" stroke="${L}" stroke-width="2"/>
+<path d="M206 110L170 182H270L234 110Z" fill="${G}" opacity=".14" class="a-blink"/>
+<g transform="translate(384 150)"><rect x="-14" y="-12" width="28" height="22" rx="3" fill="#1565c0"/><g class="a-swing" style="transform-origin:0px 0px"><rect x="-4" y="-2" width="54" height="8" rx="4" fill="#eceff1"/></g></g>
+<rect x="420" y="226" width="48" height="30" rx="3" fill="none" stroke="${C}" stroke-dasharray="4 3"/>${lbl(444,250,'reject',C,'middle')}
+${chip(24,26,74,34,'Arduino')}
+<path d="M98 43C150 43 170 80 198 97" stroke="${G}" stroke-width="1.5" fill="none" stroke-dasharray="4 4" class="a-dash"/>
+${lbl(256,100,'camera + YOLOv11',L)}${lbl(24,262,'conveyor →',M)}`,
+tractor_tracker:()=>`${bg}
+<g opacity=".5">${[...Array(10)].map((_,i)=>`<path d="M0 ${120+i*16}Q240 ${100+i*16} 480 ${120+i*16}" stroke="#2e5d34" stroke-width="5" fill="none"/>`).join('')}</g>
+<path d="M60 100L400 88L440 230L40 240Z" fill="${G}" fill-opacity=".05" stroke="${G}" stroke-width="2" stroke-dasharray="8 6" class="a-dash"/>
+${lbl(48,92,'geofence boundary',G)}
+<g transform="translate(400 30)"><rect x="-10" y="-8" width="20" height="16" rx="2" fill="#90a4ae"/><rect x="-34" y="-5" width="20" height="10" fill="#1e88e5"/><rect x="14" y="-5" width="20" height="10" fill="#1e88e5"/></g>${lbl(400,60,'GNSS',M,'middle')}
+<path id="trk" d="M120 200C120 140 200 130 260 140S380 190 330 215 160 240 120 200Z" fill="none"/>
+<g><g transform="translate(-24 -18)"><rect x="6" y="8" width="34" height="18" rx="3" fill="#e53935"/><rect x="22" y="0" width="16" height="14" rx="2" fill="#ef5350" stroke="${L}" stroke-width="1"/><circle cx="14" cy="28" r="9" fill="#212121" stroke="#9e9e9e" stroke-width="2"/><circle cx="38" cy="30" r="6" fill="#212121" stroke="#9e9e9e" stroke-width="2"/><circle cx="24" cy="-6" r="6" fill="none" stroke="${G}" stroke-width="2" class="a-ping"/></g><animateMotion dur="12s" repeatCount="indefinite" rotate="0"><mpath href="#trk"/></animateMotion></g>
+${chip(24,26,70,30,'ESP32')}<path d="M94 41C180 30 320 28 386 30" stroke="${G}" stroke-width="1.4" fill="none" stroke-dasharray="3 5" class="a-dash"/>
+<g transform="translate(410 120)"><rect width="58" height="34" rx="6" fill="${D2}" stroke="${C}"/>${lbl(29,15,'ENGINE',L,'middle')}<circle cx="29" cy="25" r="4" fill="${C}" class="a-blink"/></g>`,
+balance_pid:()=>`${bg}
+<path d="M40 222H440" stroke="${M}" stroke-width="2"/>
+<g class="a-rock" style="transform-origin:240px 210px">
+<rect x="205" y="70" width="70" height="128" rx="6" fill="#cfd8dc" fill-opacity=".14" stroke="#cfd8dc" stroke-width="2"/>
+${chip(214,92,52,24,'UNO')}<rect x="216" y="128" width="48" height="22" rx="3" fill="#c62828"/>${lbl(240,143,'L298N','#ffebee','middle')}
+<rect x="226" y="160" width="28" height="14" rx="2" fill="#1b5e20"/>${lbl(240,171,'MPU',L,'middle')}
+<path d="M222 70V48M258 70V54" stroke="${G}" stroke-width="2"/><circle cx="222" cy="46" r="3" fill="${C}"/>
+<path d="M240 30V60" stroke="${C}" stroke-width="2" stroke-dasharray="3 3"/>
+</g>
+<g transform="translate(200 210)"><circle r="16" fill="#fbc02d" stroke="#212121" stroke-width="5"/><g class="a-spin"><path d="M-10 0H10M0 -10V10" stroke="#212121" stroke-width="3"/></g></g>
+<g transform="translate(280 210)"><circle r="16" fill="#fbc02d" stroke="#212121" stroke-width="5"/><g class="a-spin"><path d="M-10 0H10M0 -10V10" stroke="#212121" stroke-width="3"/></g></g>
+<path d="M240 30V200" stroke="${G}" stroke-width="1" stroke-dasharray="2 4" opacity=".7"/>${lbl(248,26,'setpoint 0°',G)}
+<g transform="translate(330 60)"><rect width="128" height="82" rx="8" fill="${D2}" stroke="${LN}"/>${lbl(10,18,'PID loop',L)}<path d="M10 60Q30 20 46 52T82 46T118 50" fill="none" stroke="${G}" stroke-width="2"/>${lbl(10,76,'error → 0',M)}</g>
+<g transform="translate(28 60)"><rect width="120" height="62" rx="8" fill="${D2}" stroke="${LN}"/>${lbl(10,20,'u = Kp·e',L)}${lbl(10,36,'  + Ki·∫e',L)}${lbl(10,52,'  + Kd·de/dt',L)}</g>`,
+butterworth_lpf:()=>{const noisy=[...Array(121)].map((_,i)=>{const x=i*5,y=60-Math.sin(i/3.2)*22-Math.sin(i*2.9)*9;return `${i?'L':'M'}${x} ${y.toFixed(1)}`}).join(''),clean=[...Array(121)].map((_,i)=>`${i?'L':'M'}${i*5} ${(60-Math.sin(i/3.2)*22).toFixed(1)}`).join('');return `${bg}
+<svg x="16" y="30" width="170" height="120"><g class="a-scroll">${`<path d="${noisy}" fill="none" stroke="${C}" stroke-width="2"/>`}</g></svg>
+<rect x="16" y="30" width="170" height="120" fill="none" stroke="${LN}"/>${lbl(16,22,'noisy ECG + 50 Hz',C)}
+<svg x="294" y="30" width="170" height="120"><g class="a-scroll">${`<path d="${clean}" fill="none" stroke="${G}" stroke-width="2.4"/>`}</g></svg>
+<rect x="294" y="30" width="170" height="120" fill="none" stroke="${LN}"/>${lbl(294,22,'filtered output',G)}
+<g transform="translate(200 54)"><rect width="80" height="72" rx="10" fill="${D2}" stroke="${G}"/>${lbl(40,24,'Butter-',L,'middle')}${lbl(40,38,'worth LPF',L,'middle')}<path d="M12 58H40Q52 58 60 66" stroke="${G}" stroke-width="2" fill="none"/></g>
+<path d="M186 90H196M280 90H290" stroke="${G}" stroke-width="2"/>
+<g transform="translate(110 210)"><circle r="44" fill="none" stroke="${LN}" stroke-dasharray="3 3"/><path d="M-60 0H60M0 -52V52" stroke="${LN}"/>${[...Array(8)].map((_,i)=>{const a=Math.PI/2+Math.PI*(2*i+1)/16;return `<text x="${(44*Math.cos(a)).toFixed(1)}" y="${(-44*Math.sin(a)+4).toFixed(1)}" fill="${C}" font-size="12" text-anchor="middle" class="a-blink" style="animation-delay:${i*.15}s">×</text>`}).join('')}</g>${lbl(180,206,'poles in left half-plane',L)}${lbl(180,222,'→ stable filter',G)}`},
+battle_bot:()=>`${bg}
+<rect x="150" y="150" width="310" height="104" rx="6" fill="#4e3b28" stroke="#8d6e63"/><path d="M150 150L170 130H440L460 150" fill="#6d4c41"/>
+<g class="a-drive"><g transform="translate(180 178)"><path d="M0 40L18 6H92L100 40Z" fill="#b0bec5" stroke="#eceff1"/><path d="M100 40L136 46L100 22Z" fill="#cfd8dc" stroke="#eceff1"/><circle cx="24" cy="42" r="11" fill="#1e88e5" stroke="#0d47a1" stroke-width="3"/><circle cx="78" cy="42" r="11" fill="#1e88e5" stroke="#0d47a1" stroke-width="3"/><rect x="40" y="14" width="30" height="12" fill="#37474f"/>${lbl(55,24,'Mega',L,'middle')}</g></g>
+<g transform="translate(40 60)"><rect width="76" height="96" rx="14" fill="#263238" stroke="${M}"/><circle cx="22" cy="58" r="12" fill="#37474f" stroke="${L}"/><circle cx="54" cy="58" r="12" fill="#37474f" stroke="${L}"/><circle cx="22" cy="58" r="4" fill="${G}" class="a-bob"/><rect x="34" y="-30" width="6" height="32" fill="#90a4ae"/>${lbl(38,86,'FlySky',L,'middle')}</g>
+${[0,1,2].map(i=>`<path d="M${96+i*16} ${40-i*6}Q${110+i*16} 30 ${96+i*16} ${20+i*2}" fill="none" stroke="${G}" stroke-width="2" class="a-blink" style="animation-delay:${i*.25}s"/>`).join('')}
+${lbl(160,122,'ROBOTRONICS 2.0 arena',M)}`,
+voltage_protector:()=>{const w=[...Array(97)].map((_,i)=>{const x=i*5,sp=i>40&&i<52?2:1;return `${i?'L':'M'}${x} ${(135-Math.sin(i/2.4)*42*sp).toFixed(1)}`}).join('');return `${bg}
+<svg x="16" y="30" width="300" height="210"><g class="a-scroll2"><path d="${w}" fill="none" stroke="${G}" stroke-width="2.4"/></g></svg>
+<rect x="16" y="30" width="300" height="210" fill="none" stroke="${LN}"/><path d="M16 92H316" stroke="${C}" stroke-dasharray="7 5"/>${lbl(22,86,'trip limit',C)}
+${chip(342,40,92,40,'MCU')}
+<g transform="translate(342 110)"><rect width="92" height="50" rx="8" fill="${D2}" stroke="${C}"/>${lbl(46,20,'LOAD',L,'middle')}<g class="a-trip" style="transform-origin:30px 34px"><path d="M30 34L62 26" stroke="${L}" stroke-width="3" stroke-linecap="round"/></g><circle cx="30" cy="34" r="3" fill="${L}"/><circle cx="64" cy="34" r="3" fill="${L}"/></g>
+<g transform="translate(342 180)"><rect width="92" height="56" rx="6" fill="#263238" stroke="${M}"/><rect x="8" y="8" width="76" height="32" fill="#0d1b1a"/>${lbl(14,28,'V I ok',G)}<rect x="30" y="44" width="32" height="6" fill="${M}"/></g>${lbl(388,254,'PC monitor',M,'middle')}`},
+bnbc_rag:()=>`${bg}
+${[0,1,2,3].map(i=>`<g transform="translate(${24+i*10} ${46+i*10})"><rect width="96" height="124" rx="5" fill="${D2}" stroke="${LN}"/>${[...Array(7)].map((_,j)=>`<rect x="10" y="${18+j*14}" width="${j%3?72:52}" height="5" rx="2" fill="${LN}"/>`).join('')}</g>`).join('')}
+${lbl(80,200,'BNBC 2020',L,'middle')}
+<g transform="translate(70 16)"><rect width="150" height="24" rx="12" fill="${G}"/>${lbl(75,16,'Q: setback rules?','#00342d','middle')}</g>
+${[[200,80],[240,140],[200,190],[290,100],[300,180]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="10" fill="#00463c" stroke="${G}" stroke-width="2" class="a-node" style="animation-delay:${i*.35}s"/>`).join('')}
+<path d="M200 80L290 100L240 140L200 190M240 140L300 180M290 100L300 180" stroke="${LN}" stroke-width="2" fill="none"/>
+<path d="M150 120H186M314 140H344" stroke="${G}" stroke-width="2" class="a-dash" stroke-dasharray="5 4"/>
+<g transform="translate(346 92)"><rect width="118" height="96" rx="12" fill="${D2}" stroke="${C}"/>${lbl(59,26,'reasoning',L,'middle')}${lbl(59,42,'layer',L,'middle')}<rect x="14" y="58" width="90" height="6" rx="3" fill="${LN}"/><rect x="14" y="58" width="90" height="6" rx="3" fill="${G}" class="a-type"/><rect x="14" y="72" width="62" height="6" rx="3" fill="${LN}"/></g>
+${lbl(405,210,'grounded answer',G,'middle')}`,
+medbanglatrust_exp3:()=>`${bg}
+${['স্বাস্থ্য','পরামর্শ','বিশ্বাস','তথ্য','ওষুধ'].map((t,i)=>`<g class="a-flow" style="animation-delay:${i*.8}s"><rect x="10" y="${40+i*42}" width="100" height="30" rx="15" fill="${D2}" stroke="${LN}"/><text x="60" y="${60+i*42}" text-anchor="middle" fill="${L}" font-size="14" font-family="sans-serif">${t}</text></g>`).join('')}
+${[0,1,2,3,4].map(i=>`<rect x="${180+i*14}" y="${36+i*8}" width="120" height="${200-i*16}" rx="10" fill="#00463c" stroke="${i===4?G:LN}" opacity="${.45+i*.13}"/>`).join('')}
+${['BanglaBERT','MuRIL','XLM-R','mBERT','IndicBERTv2'].map((t,i)=>lbl(300,90+i*20,t,i%2?M:L,'middle')).join('')}
+<path d="M124 136H174M330 136H356" stroke="${G}" stroke-width="2" class="a-dash" stroke-dasharray="5 4"/>
+${['High','Partial','None'].map((t,i)=>`<g transform="translate(362 ${84+i*40})"><rect width="104" height="28" rx="6" fill="${LN}"/><rect width="104" height="28" rx="6" fill="${G}" class="a-bar" style="animation-delay:${i*.5}s"/>${lbl(52,18,t,'#00342d','middle')}</g>`).join('')}
+${lbl(362,224,'3 seeds · macro-F1',M)}`
+};
+const ovw=(fl,lp)=>{const n=fl.length,pts=fl.map((_,i)=>[40+i*(400/(n-1)),i%2?170:96]);let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<n;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],mx=(x0+x1)/2;d+=` C${mx} ${y0} ${mx} ${y1} ${x1} ${y1}`}const pid='ov'+Math.random().toString(36).slice(2,7);
+return `${bg}<path id="${pid}" d="${d}" fill="none" stroke="${LN}" stroke-width="6" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${G}" stroke-width="2" stroke-dasharray="6 8" class="a-dash"/>
+${lp?`<path d="M${pts[n-1][0]} ${pts[n-1][1]+26}Q240 290 ${pts[0][0]} ${pts[0][1]+26}" fill="none" stroke="${C}" stroke-width="2" stroke-dasharray="5 5" class="a-dash"/>${lbl(240,262,'feedback',C,'middle')}`:''}
+${rmq?'':[0,1,2].map(k=>`<circle r="5" fill="${L}"><animateMotion dur="4.5s" begin="${k*1.5}s" repeatCount="indefinite"><mpath href="#${pid}"/></animateMotion></circle>`).join('')}
+${pts.map(([x,y],i)=>`<g class="a-pop" style="animation-delay:${i*.18}s"><circle cx="${x}" cy="${y}" r="22" fill="${i===n-1?'#3a1e18':D2}" stroke="${i===0?G:i===n-1?C:LN}" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" fill="${L}" font-family="Inter Tight,sans-serif" font-weight="700" font-size="15">${i+1}</text>${(()=>{const w=fl[i][0].split(' ');const a=[];w.forEach(t=>{const c=a[a.length-1];c&&(c+' '+t).length<=12?a[a.length-1]=c+' '+t:a.push(t)});return a.slice(0,2).map((t,k)=>`<text x="${x}" y="${(i%2?y+40:y-40)+(i%2?k*13:(k-a.slice(0,2).length+1)*13)}" text-anchor="middle" fill="${L}" font-size="11.5" font-family="Inter,sans-serif">${esc(t)}</text>`).join('')})()}</g>`).join('')}`};
+
+const projs=[
+{c:['vision','embedded'],img:'img/defect.jpg',gh:'https://github.com/tanjimsamad/Vision-Based-Printing-Defect-Detection-Sorting',li:'https://www.linkedin.com/in/tanjim-samad-swapnil-73338a239/details/projects/',f:'defect_sorter.py',dt:'Nov 2024 to Apr 2026',t:'Vision-based printing defect detection and sorting',d:'Replaces slow manual packaging inspection with a real-time line. A YOLOv11 model flags misaligned, faded or wrongly designed prints on live video, and a servo gate pushes defective products off the line.',fl:[['Camera','Live video of each package on the line','video frames'],['YOLOv11 model','Finds the print area and classifies it','class + confidence'],['Defect decision','Misaligned, faded or wrong design → reject','reject signal'],['Arduino','Receives the signal from the PC','servo command'],['Servo sorter','Gate pushes the defective item aside','']],w:['A camera streams live video of products moving past the inspection point.','Each frame goes through the trained YOLOv11 model in PyTorch with OpenCV, running about 15 to 25 frames per second on a CPU.','The model labels the print as correct or as a defect type: misaligned, faded or wrong design.','When a defect is found, the PC sends a signal to the Arduino.','The Arduino turns the servo gate, which separates the defective product, while good products continue down the line.'],k:[['~94%','accuracy on correct products'],['15 to 25','FPS on a CPU']],s:['Python','PyTorch','OpenCV','YOLOv11','Arduino'],o:'MTE-3200 sessional, RUET'},
+{c:['embedded'],img:'img/gps.jpg',li:'https://www.linkedin.com/in/tanjim-samad-swapnil-73338a239/details/projects/',f:'tractor_tracker.ino',dt:'Oct 2024 to Apr 2025',t:'GPS tracking and geo-fencing for agricultural tractors',d:'An ESP32 tracker against tractor theft and waste. It checks live GPS against a boundary, reads fuel and operating data through a link to the engine ECU, can cut the engine remotely, and estimates harvested crop from operating data.',fl:[['GPS module','Streams the tractor\'s live position','lat / long'],['ESP32','Parses location in real time','position'],['Geofence check','Is the tractor inside the set boundary?','outside → event'],['ECU link','Reads fuel and operating data from the engine','fuel + engine data'],['Alert / engine cutoff','Raises an alert and can stop the engine remotely','']],w:['The GPS module continuously sends the tractor\'s location to the ESP32.','The ESP32 compares each position with a predefined boundary to check the geofence.','If the tractor leaves the boundary, the system triggers an alert or a control action.','A link between the ESP32 and the engine control unit (ECU) gives fuel and operating data for fuel monitoring and harvest estimation.','For theft prevention, the engine can be cut off remotely.'],k:[['5','features in one unit'],['ECU','data access']],s:['ESP32','GPS module','ECU interface','C++','IoT'],o:'Step Up IT, Rajshahi'},
+{c:['control','embedded'],img:'img/balance.jpg',li:'https://www.linkedin.com/feed/update/urn:li:activity:7453083715091501056/',f:'balance_pid.ino',dt:'Jun 2025 to Jul 2025',t:'Self-balancing robot with PID control',d:'A two-wheeled robot that stays upright by reading tilt from an MPU gyro and correcting motor speed in a closed PID loop. Built to learn controller tuning, stability and oscillation on real hardware.',fl:[['MPU gyro sensor','Measures tilt angle and orientation','tilt angle'],['Arduino Uno','Error = upright setpoint − current tilt','error e(t)'],['PID controller','u = Kp·e + Ki·∫e dt + Kd·de/dt','correction u'],['L298N driver','Sets motor speed and direction','PWM + direction'],['Gear motors','Wheels drive under the robot to catch the fall','']],w:['The MPU sensor continuously measures how far the robot is tilting.','The Arduino computes the error between the upright position and the current tilt.','The PID algorithm turns that error into a correction: P reacts to the size of the tilt, I removes steady drift, D damps fast swings.','The L298N motor driver converts the correction into motor speed and direction.','The wheels move under the robot, the tilt changes, and the new reading feeds back into the loop, keeping it balanced in real time.'],lp:'tilt changes → feedback',k:[['Closed','loop control'],['Real-time','tilt correction']],s:['Arduino Uno','MPU sensor','L298N','PID tuning'],o:'Step Up IT, Rajshahi'},
+{tg:'MATLAB result',img:'img/butterworth.jpg',li:'https://www.linkedin.com/feed/update/urn:li:activity:7453457715739181056/',c:['control'],f:'butterworth_lpf.m',dt:'DSP project',t:'Butterworth low-pass filter for a noisy ECG signal',d:'Designed a Butterworth low-pass filter from given specifications, chose the order, and implemented it in MATLAB to strip 50 Hz interference and muscle noise from an ECG-like signal. Checked frequency response, phase and pole-zero stability.',fl:[['Noisy ECG','Signal + 50 Hz interference + muscle noise','x(t)'],['Spec → order N','Passband and stopband specs set the order','N, cutoff'],['Butterworth LPF','Maximally flat passband, MATLAB design','y(t)'],['Pole-zero check','Poles on a circle in the left half-plane → stable','verified'],['Clean signal','Close match to the clean reference','']],w:['Start from an ECG-like signal corrupted with 50 Hz power-line interference and muscle noise.','Use the filter specifications to calculate the minimum order needed.','Design the Butterworth low-pass filter in MATLAB. Its passband is maximally flat, so the wanted signal is not rippled.','Check frequency response, phase and the pole-zero plot. All poles sit on a circle in the left half of the s-plane, so the filter is stable.','Filter the signal and compare the spectrum and waveform with the clean reference. The 50 Hz spike is gone.'],k:[['50 Hz','interference removed'],['Flat','passband kept']],s:['MATLAB','DSP','Filter design'],o:'Digital Signal Processing course'},
+{c:['embedded','control'],img:'img/battle.jpg',li:'https://www.linkedin.com/in/tanjim-samad-swapnil-73338a239/details/projects/',f:'battle_bot.ino',dt:'Apr 2022 to May 2022',t:'Custom battle bot for ROBOTRONICS 2.0',d:'A remote-controlled combat robot with a custom impact-resistant chassis and high-RPM drive. FlySky radio input goes through an Arduino Mega to the motor drivers for fast, responsive control in matches.',fl:[['FlySky transmitter','Operator stick and switch inputs','2.4 GHz radio'],['Receiver','Decodes channels into PWM signals','channel PWM'],['Arduino Mega','Reads channels and mixes drive commands','speed + direction'],['Motor driver','Switches battery power to the motors','motor current'],['High-RPM motors','Fast, aggressive moves in the arena','']],w:['The driver moves the sticks on the FlySky remote, which sends commands over the radio.','The receiver on the bot decodes the radio link into one signal per channel.','The Arduino Mega reads those channels and works out speed and direction for each motor.','The motor driver switches battery power to the motors according to those commands.','The high-RPM motors move, turn and push the bot, and the custom chassis absorbs impacts.'],k:[['Semifinal','ROBO Wrestling'],['2022','first-year build']],s:['Arduino Mega','FlySky RC','DC motors','Chassis design'],o:'Robotic Society of RUET'},
+{c:['embedded'],cv:'volt',gh:'https://github.com/tanjimsamad/voltage-protector',f:'voltage_protector.ino',dt:'Embedded project',t:'Voltage and overcurrent protector',d:'A microcontroller-based protection system that watches supply voltage and current, guards connected equipment against overvoltage and overcurrent faults, and reports to a computer. Includes a simulation.',fl:[['Voltage / current sensing','Continuously measures the supply','readings'],['Microcontroller','Compares readings with safe limits','limit check'],['Fault check','Overvoltage or overcurrent?','fault → trip'],['Protect load','Disconnects the equipment from the fault','status'],['PC monitor','Reports readings and events to a computer','']],w:['Sensors measure the supply voltage and the load current.','The microcontroller compares each reading with the safe limits.','If the voltage or current goes past a limit, it is treated as a fault.','The protection stage isolates the connected equipment so it is not damaged.','Readings and events are sent to a computer for monitoring. The design was also tested in simulation.'],k:[],s:['C++','Microcontroller','Simulation','Serial link'],o:'Microcontroller protection with simulation and PC communication'},
+{c:['ai'],cv:'rag',f:'bnbc_rag.py',dt:'AI project',t:'RAG assistant for the Bangladesh National Building Code 2020',d:'A retrieval-augmented question answering system over BNBC 2020, with a query decomposition step and an expert-reasoning layer so multi-part code questions get grounded answers.',fl:[['User question','A building code question, often multi-part','query'],['Query decomposition','Splits it into focused sub-questions','sub-queries'],['Retrieve from BNBC 2020','Finds the relevant code clauses','clauses'],['Expert reasoning layer','Combines clauses like an engineer would','draft answer'],['Grounded answer','Answer tied to the retrieved code text','']],w:['The user asks a question about the Bangladesh National Building Code 2020.','A decomposition step breaks complex questions into smaller ones that are easier to search.','Each sub-question retrieves the most relevant passages from the code.','An expert-reasoning layer combines the retrieved clauses into one answer.','The answer is generated from the retrieved code text, so it stays grounded in BNBC 2020.'],k:[],s:['Python','RAG','LLM'],o:'Personal project'},
+{c:['ai'],cv:'nlp',f:'medbanglatrust_exp3.py',dt:'Nov 2026',t:'MedBanglaTrust3: Bengali text relevance benchmark',d:'Fine-tuning five transformers on a balanced 6,660-sentence Bengali dataset with three relevance classes. Deduplication, StratifiedGroupKFold against leakage, a custom training loop and three random seeds keep the comparison honest.',fl:[['Bengali text','6,660 rows, 3 relevance classes','sentences'],['Clean + group split','Dedup, drop conflicts, StratifiedGroupKFold','folds'],['5 transformers','BanglaBERT, MuRIL, XLM-R, mBERT, IndicBERTv2','fine-tuned models'],['3 random seeds','Seeds 42, 13 and 2024','predictions'],['Held-out test','Macro-F1, MCC and AUC','']],w:['Start with 6,660 Bengali sentences labelled Highly Relevant, Partially Relevant or Not Relevant.','Remove duplicates and conflicting labels, then split with StratifiedGroupKFold so near-duplicates never leak between train and test.','Fine-tune five transformer models with the same custom training loop.','Repeat every run with three random seeds so differences are not luck.','Score each model on a held-out test set with macro-F1, MCC and AUC.'],k:[['6,660','labelled rows'],['5','models compared']],s:['PyTorch','BanglaBERT','MuRIL','XLM-R','IndicBERTv2'],o:'Ongoing research'}
+];
+const pg=document.getElementById('projGrid');
+const drawP=f=>{pg.innerHTML=projs.filter(p=>f==='all'||p.c.includes(f)).map((p,pi)=>`<article class="proj"><div class="ph"><div class="stage"><div class="pv" data-v="hw"><div class="h3d" data-s="${p.f.replace(/\.[a-z]+$/,'')}" role="img" aria-label="Interactive 3D model of ${esc(p.t)}. Drag to rotate."><svg viewBox="0 0 480 270" aria-hidden="true">${scenes[p.f.replace(/\.[a-z]+$/,'')]()}</svg><span class="hint">drag to rotate</span></div></div><div class="pv" data-v="ov" hidden><svg viewBox="0 0 480 270" role="img" aria-label="Animated overview: ${esc(p.fl.map(d=>d[0]).join(' to '))}">${ovw(p.fl,p.lp)}</svg></div>${p.img?`<div class="pv" data-v="ph" hidden><img src="${p.img}" alt="${esc(p.t)} ${p.tg?'result':'real build photo'}" loading="lazy"></div>`:''}<span class="tag" data-for="hw">3D model · illustration</span></div><div class="mt" role="tablist" aria-label="Media for ${esc(p.t)}"><button role="tab" aria-selected="true" data-v="hw">${/butterworth|rag|medbangla/.test(p.f)?'3D concept':'3D hardware'}</button><button role="tab" aria-selected="false" data-v="ov">Overview</button>${p.img?`<button role="tab" aria-selected="false" data-v="ph">${p.tg?'Result':'Photo'}</button>`:''}</div></div><div class="tb"><i></i><i></i><i></i>&nbsp;${esc(p.f)}<span>${esc(p.dt)}</span></div><div class="in"><h3>${p.gh||p.li?`<a href="${p.gh||p.li}">${esc(p.t)} ↗</a>`:esc(p.t)}</h3><p>${esc(p.d)}</p><div class="bd" data-k="${pi}">${diag(p.fl,p.lp,pi)}<small>signal flow · hover a step below</small></div><details class="how"><summary>How it works · ${p.w.length} steps</summary><ol>${p.w.map((x,k)=>`<li data-i="${k}" tabindex="0">${esc(x)}</li>`).join('')}</ol></details>${p.k.length?`<div class="kpi">${p.k.map(k=>`<div><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('')}</div>`:''}<div class="tech">${p.s.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="org">${esc(p.o)}</div>${p.gh||p.li?`<div class="links">${p.gh?`<a href="${p.gh}">GitHub repo ↗</a>`:''}${p.li?`<a href="${p.li}">${p.li.includes('/feed/')?'LinkedIn post':'LinkedIn project'} ↗</a>`:''}</div>`:''}</div></article>`).join('')};
+
+const link=(card,i,on)=>{card.querySelectorAll('.nd').forEach(n=>n.classList.toggle('on',on&&+n.dataset.i===i));card.querySelectorAll('.how li').forEach(l=>l.classList.toggle('on',on&&+l.dataset.i===i))};
+['mouseover','focusin'].forEach(ev=>pg.addEventListener(ev,e=>{const t=e.target.closest('.nd,.how li');if(!t)return;link(t.closest('.proj'),+t.dataset.i,true)}));
+['mouseout','focusout'].forEach(ev=>pg.addEventListener(ev,e=>{const t=e.target.closest('.nd,.how li');if(!t)return;link(t.closest('.proj'),+t.dataset.i,false)}));
+pg.addEventListener('click',e=>{const t=e.target.closest('.nd');if(!t)return;const c=t.closest('.proj'),d=c.querySelector('.how');d.open=true;link(c,+t.dataset.i,true);d.querySelector(`li[data-i="${t.dataset.i}"]`)?.scrollIntoView({block:'nearest',behavior:rmq?'auto':'smooth'})});
+pg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('nd')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+
+pg.addEventListener('click',e=>{const b=e.target.closest('.mt button');if(!b)return;const ph=b.closest('.ph');ph.querySelectorAll('.mt button').forEach(x=>x.setAttribute('aria-selected',x===b));ph.querySelectorAll('.pv').forEach(v=>v.hidden=v.dataset.v!==b.dataset.v);const t=ph.querySelector('.tag');t.textContent={hw:'3D model · illustration',ov:'overview',ph:b.textContent==='Result'?'MATLAB result':'real build'}[b.dataset.v]});
+drawP('all');
+document.querySelectorAll('.pfil button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.pfil button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawP(b.dataset.p)}));
+
+const repos=[
+['ovarian-cyst-ultrasound-classification','Ovarian cyst classification from ultrasound images, trained on multiple datasets','Python'],
+['smart-waste-detection','Six-class waste detection: from-scratch CNN (81.9% accuracy) vs fine-tuned YOLO11 (0.964 mAP@50), with live webcam inference','Notebook'],
+['plastic-waste-vit-benchmark','CLIP, ViT-B/16, DINOv2 and DeiT-Small for plastic vs non-plastic vs background, Optuna tuned','Notebook'],
+['recycling-cnn-benchmark','From-scratch CNN vs ResNet-18 transfer learning vs CNN with CBAM attention on an 11-class recycling dataset','Notebook'],
+['yolo-small-dataset-benchmark','Four small YOLO models on a 204-photo dataset, with an honest look at small-test-set uncertainty','Notebook'],
+['Vision-Based-Printing-Defect-Detection-Sorting','Printing defect detection and sorting with computer vision and deep learning','Notebook'],
+['voltage-protector','Microcontroller voltage and overcurrent protection with simulation and PC communication','C++'],
+['auto-mpg-neural-network','PyTorch network predicting fuel efficiency and acceleration on UCI Auto MPG, with tuning','Notebook']
+];
+document.getElementById('repoGrid').innerHTML=repos.map(r=>`<a class="repo" href="https://github.com/tanjimsamad/${esc(r[0])}"><b>${esc(r[0])} ↗</b><span>${esc(r[1])}</span><i>${esc(r[2])}</i></a>`).join('');
+
+const methods=[
+['Machine learning',['PyTorch, Hugging Face transformers','YOLO family, ViT, CNNs','MiDaS depth estimation','Optuna tuning, ONNX export']],
+['Robotics and control',['5-DOF arm and mobile base','Reinforcement learning, PPO','NVIDIA Isaac Lab','Servo and motor calibration']],
+['Embedded and IoT',['ESP32, Arduino, Raspberry Pi','C, C++ and Python firmware','PLC and ladder diagram','Sensor and power design']],
+['Research practice',['Dataset collection and labeling','Benchmark design','LaTeX and Overleaf','Reproducible Colab notebooks']]
+];
+const edu=[
+['BSc in Mechatronics Engineering','Rajshahi University of Engineering and Technology (RUET)','Mar 2022 to Jul 2026 · CGPA 3.50/4.00 · Technical Scholarship'],
+['Higher Secondary Certificate (Science)','Dhaka College','2020 · GPA 5.00/5.00'],
+['Secondary School Certificate (Science)','Ideal School and College','2018 · GPA 5.00/5.00']
+];
+document.getElementById('eduList').innerHTML=edu.map(e=>`<li><b>${esc(e[0])}</b><span>${esc(e[1])}</span><em>${esc(e[2])}</em></li>`).join('');
+const ints=[
+['Robotics and autonomy',['Human-robot interaction','Robotic manipulation','Soft robotics','AGVs','Bipedal locomotion with RL']],
+['AI and machine learning',['Multilingual and low-resource NLP','Computer vision','Medical image analysis','AI in particle physics']],
+['Automation and energy',['Industrial automation','Embedded systems','Power plant automation','Virtual power plants']],
+['Applied areas',['Biomedical engineering','Ultrasound image classification','Data analytics']]
+];
+document.getElementById('intList').innerHTML=ints.map(i=>`<div><b>${esc(i[0])}</b><p>${i[1].map(x=>`<span>${esc(x)}</span>`).join('')}</p></div>`).join('');
+
+document.getElementById('methodGrid').innerHTML=methods.map(m=>`<div><h3>${esc(m[0])}</h3><ul>${m[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+
+const xp=[
+['Vice President','RUET Animal Welfare Society','Dec 2025 to present · Hybrid','Runs a charity caring for the stray animals on campus.','paw'],
+['Liaison Officer','MTE Career Club','Aug 2025 to present · Hybrid','Technical liaison between students, alumni and industry.','link'],
+['Junior IoT Engineer','Step Up IT, Rajshahi','Mar 2025 to Nov 2025 · On-site','Built IoT solutions and project ideas for agricultural and home automation, including the GPS tractor tracker and the self-balancing robot.','chip'],
+['Post Production Manager','UTSHOB BUNON','Oct 2024 to Apr 2025 · Remote','Analysed social media performance and adjusted content strategy to engagement.','chart'],
+['Industrial Trainee','GPH Ispat','Apr 2024 to May 2024 · Chattogram','Assisted with the PLC-controlled manufacturing system of steel production, working with PLCs and VFDs.','gear'],
+['Senior Executive Member','Robotic Society of RUET','Dec 2022 to Dec 2023','Executive advisory and team work for the society that runs ROBOTRONICS.','bot']
+];
+const xi={paw:'<circle cx="7" cy="9" r="2.5"/><circle cx="12" cy="6" r="2.5"/><circle cx="17" cy="9" r="2.5"/><path d="M7 17c0-3 2.5-5 5-5s5 2 5 5-2.5 3-5 3-5 0-5-3z"/>',link:'<path d="M10 14l4-4M8 12l-2 2a3 3 0 004 4l2-2M16 12l2-2a3 3 0 00-4-4l-2 2"/>',chip:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',gear:'<circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',bot:'<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 16h6"/>'};
+document.getElementById('xpList').innerHTML=xp.map(x=>`<li class="rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#c6f36b" stroke-width="2" stroke-linecap="round">${xi[x[4]]}</svg></span><a class="card" href="https://www.linkedin.com/in/tanjim-samad-swapnil-73338a239/details/experience/"><b>${esc(x[0])} ↗</b><span class="org">${esc(x[1])}</span><span class="when">${esc(x[2])}</span><p>${esc(x[3])}</p></a></li>`).join('');
+const feed=[
+['img/graduation.jpg','A chapter closes: B.Sc. in Mechatronics Engineering','Received my provisional certificate from RUET, CGPA 3.50/4.00.','7513654380621959168','Graduation'],
+['img/milestones.jpg','Three milestones, one journey','Industrial attachment at GPH Ispat, the case study project, and the thesis.','7510735570529144835','RUET'],
+['img/defense.jpg','Thesis defended','Bilingual Bengali-English robotic control with NLU, vision, speech and embedded control.','7506024694656122881','22 Jul 2026'],
+['img/night.jpg','The night before the defence','The full system finally responding to our commands, end to end.','7487192405142581248','21 Jul 2026'],
+['img/predefense.jpg','Pre-defence done','A labelled Bangla-English dataset, 5 NLP models and 4 YOLO models trained.','7455104644923531264','Thesis'],
+['img/yolo_metrics.jpg','Advancing the vision module','YOLOv11m reached mAP@50 ≈ 0.98 on our custom dataset.','7453143523480215552','Thesis'],
+['img/butterworth_spec.jpg','From noise to clean signal','Butterworth low-pass filter in MATLAB removing 50 Hz noise.','7453457715739181056','DSP'],
+['img/balance.jpg','Self-balancing robot using PID','Closed-loop balance on two wheels with an MPU gyro and Arduino.','7453083715091501056','Control']
+];
+const fd=document.getElementById('feed');
+fd.innerHTML=feed.map(f=>`<a href="https://www.linkedin.com/feed/update/urn:li:activity:${f[3]}/"><img src="${f[0]}" alt="" loading="lazy"><div><b>${esc(f[1])} ↗</b><p>${esc(f[2])}</p><time>${esc(f[4])}</time></div></a>`).join('');
+const step=d=>fd.scrollBy({left:d*(fd.firstElementChild.offsetWidth+16),behavior:'smooth'});
+document.getElementById('fPrev').addEventListener('click',()=>step(-1));
+document.getElementById('fNext').addEventListener('click',()=>step(1));
+fd.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('section h2,.lead,.theme,.item,.proj,.repo,.methods>div,.edu>div,.feed a').forEach(e=>e.classList.add('rv'));
+const fmt=n=>n.toLocaleString('en-US');
+const count=e=>{const n=+e.dataset.n,t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1200);e.textContent=fmt(Math.round(n*(1-(1-k)**3)));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)};
+if(rm||!('IntersectionObserver' in window)){document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'))}else{
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');en.target.querySelectorAll('.ct').forEach(count);io.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e))}
+const roles=['mechatronics engineer','robotics + NLP builder','embedded / IoT engineer','computer vision tinkerer','future PhD researcher'];
+const rot=document.getElementById('rot');
+if(rot&&!rm){let r=0,c=roles[0].length,del=true;setInterval(()=>{const w=roles[r];if(del){c--;if(c<=0){del=false;r=(r+1)%roles.length}}else{c++;if(c>=roles[r].length){del=true;c=roles[r].length+12}}rot.textContent=roles[r].slice(0,Math.max(0,Math.min(c,roles[r].length)))},90)}
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/geometries/RoundedBoxGeometry.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/BokehShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/BokehPass.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cannon.js/0.6.2/cannon.min.js"></script>
+<script src="js/cg-core.js"></script>
+<script src="js/scenes3d.js"></script>
+<script src="js/thesis-film.js"></script>
+</body>
+</html>

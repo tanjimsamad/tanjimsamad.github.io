@@ -31,7 +31,7 @@
 <div class="fctl"><button type="button" id="fPlay" aria-pressed="true">Pause</button><div class="ftrack" id="fTrack" role="progressbar" aria-label="Animation progress"><div id="fBar"></div></div></div>
 <div class="fchips" id="fChips"></div>
 </div>
-<p class="fnote">Real-time CGI with rigid-body physics (the released cube falls, bounces and settles in the container), suspension and arm follow-through springs, depth of field and bloom. Built from the thesis design: 5-DoF 3D-printed PLA arm with MG996R/SG90 servos, gear-driven parallel gripper, plywood 4-wheel base with 300 RPM DC motors and two L298N drivers, webcam, ESP32 on USB serial at 115200 baud, and LiPo power. The serial line follows the thesis protocol (INTENT,PARAM1,PARAM2). Timings are illustrative.</p>
+<p class="fnote">Real-time CGI with rigid-body physics (the released cube falls, bounces and settles in the container), suspension and arm follow-through springs, depth of field and bloom. Built from the thesis design: 5-DoF 3D-printed PLA arm with MG996R/SG90 servos, gear-driven parallel gripper, plywood 4-wheel base with 300 RPM DC motors and two L298N drivers, webcam, ESP32 on USB serial at 115200 baud, and LiPo power. The serial line follows the thesis protocol (INTENT,PARAM1,PARAM2). Shapes and proportions are read from photos of the real prototype, not from CAD files. Timings are illustrative.</p>
 </div></section><section id="thesis" style="background:var(--bg2)"><div class="wrap">
 
 <div class="thesis">
@@ -93,6 +93,7 @@
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/BokehPass.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cannon.js/0.6.2/cannon.min.js"></script>
 <script src="js/cg-core.js"></script>
+<script src="js/cg-parts.js"></script>
 <script src="js/scenes3d.js"></script>
 <script src="js/thesis-film.js"></script>
 </body>

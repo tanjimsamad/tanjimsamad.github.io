@@ -104,7 +104,7 @@ if (T) {
     particles(n, color, size = .06) {
       const g = new T.BufferGeometry(), pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
       g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('color', new T.BufferAttribute(col, 3));
-      const m = new T.PointsMaterial({ size, vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: .9 });
+      const m = new T.PointsMaterial({ size: size * 1.5, map: CG._dot || (CG._dot = CG.canvasTex(32, 32, x => { const q = x.createRadialGradient(16, 16, 1, 16, 16, 15); q.addColorStop(0, 'rgba(255,255,255,1)'); q.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = q; x.fillRect(0, 0, 32, 32); })), vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: .9 });
       const pts = new T.Points(g, m); pts.frustumCulled = false;
       const P = [...Array(n)].map(() => ({ x: 0, y: -99, z: 0, vx: 0, vy: 0, vz: 0, life: 0, max: 1 }));
       const base = new T.Color(color);

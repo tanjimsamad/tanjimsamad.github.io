@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thesis | Tanjim Samad Swapnil</title>
+<meta name="claude:search" content="Full account of an undergraduate thesis on a Bengali and English voice controlled robotic arm: a playable CGI walkthrough, build photos, dataset figures, language model comparison and vision results.">
+<meta name="description" content="Full account of an undergraduate thesis on a Bengali and English voice controlled robotic arm: a playable CGI walkthrough, build photos, dataset figures, language model comparison and vision results.">
+<meta property="og:title" content="Thesis | Tanjim Samad Swapnil">
+<meta property="og:description" content="Full account of an undergraduate thesis on a Bengali and English voice controlled robotic arm: a playable CGI walkthrough, build photos, dataset figures, language model comparison and vision results.">
+<meta property="og:image" content="https://tanjimsamad.github.io/img/avatar.jpg">
+<link rel="icon" href="img/avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<nav><div class="wrap"><b><a href="index.html">Tanjim Samad Swapnil</a></b><div class="scroll"><a href="index.html">Home</a><a href="thesis.html" aria-current=page>Thesis</a><a href="projects.html">Projects</a><a href="publications.html">Publications</a><a href="experience.html">Experience</a><a href="index.html#posts">Posts</a><a href="#contact">Contact</a></div></div></nav>
+<section class="phead"><div class="wrap"><a class="back" href="index.html">← Home</a><h1>A robotic arm that takes orders in Bengali</h1><p class="lead">"Vision-Based Voice and Text Command Control of a Robotic Arm Using Natural Language Processing". RUET Mechatronics, defended on 22 July 2026. Supervisor: Md. Robiul Islam, Associate Professor. Thesis partner: Krisna Chandra Paul.</p></div></section><section id="cgi"><div class="wrap">
+<h2>Thesis in motion: a CGI walkthrough</h2>
+<p class="lead">One command, end to end. The robot hears a Bengali-English command, understands it, finds the object, and picks and places it. Press a stage to jump to it.</p>
+<div class="film" id="film">
+<div class="fstage" role="img" aria-label="CGI animation: the thesis robot hears a code-switched command, detects a red cube, picks it up with its gear-driven gripper and places it in a blue container.">
+<div class="fhud"><b id="fStep">1 · Bilingual voice command</b><p id="fCap">User speaks a Bengali-English code-switched command.</p></div>
+<div class="fsay" id="fSay" data-on="1">🎙 listening…</div>
+<div class="fwave" id="fWave" data-on="1"></div>
+<div class="fnlu" id="fNlu" data-on="0"></div>
+<div class="fser" id="fSer" data-on="0"></div>
+</div>
+<p class="fcap2" id="fCap2" aria-live="polite"></p>
+<div class="fctl"><button type="button" id="fPlay" aria-pressed="true">Pause</button><div class="ftrack" id="fTrack" role="progressbar" aria-label="Animation progress"><div id="fBar"></div></div></div>
+<div class="fchips" id="fChips"></div>
+</div>
+<p class="fnote">Real-time CGI with rigid-body physics (the released cube falls, bounces and settles in the container), suspension and arm follow-through springs, depth of field and bloom. Built from the thesis design: 5-DoF 3D-printed PLA arm with MG996R/SG90 servos, gear-driven parallel gripper, plywood 4-wheel base with 300 RPM DC motors and two L298N drivers, webcam, ESP32 on USB serial at 115200 baud, and LiPo power. The serial line follows the thesis protocol (INTENT,PARAM1,PARAM2). Timings are illustrative.</p>
+</div></section><section id="thesis" style="background:var(--bg2)"><div class="wrap">
+
+<div class="thesis">
+<div class="rv">
+<div class="gal">
+<a href="https://www.linkedin.com/feed/update/urn:li:activity:7455104644923531264/"><img src="img/arm_build.jpg" alt="The 5-DOF robotic arm with gripper mounted on its wheeled base" loading="lazy"><span><b>The prototype ↗</b>Pre-defence post</span></a>
+<a href="https://www.linkedin.com/feed/update/urn:li:activity:7506024694656122881/"><img src="img/defense.jpg" alt="Tanjim and Krisna holding the robot after the thesis defence" loading="lazy"><span><b>Defended ↗</b>22 July 2026</span></a>
+<a href="https://www.linkedin.com/feed/update/urn:li:activity:7487192405142581248/"><img src="img/night.jpg" alt="Testing the robot the night before the defence" loading="lazy"><span><b>Night before ↗</b>Final integration test</span></a>
+</div>
+<h3>The problem</h3>
+<p>Most voice-controlled robots expect English. Bangladeshi users mix Bengali and English in the same sentence, and off-the-shelf models handle that poorly.</p>
+<h3>What we built</h3>
+<p>A full pipeline: the BengaliRoboNLP command dataset, MuRIL for intent and object parsing, Google ASR for live speech, YOLOv11m for detection, MiDaS v3.1 for depth, and an ESP32 driving a 5-DOF arm and a 4-wheel base. Voice and text modes share one control loop.</p>
+<div class="facts">
+<div><b class="ct" data-n="1872">1,872</b><span>utterances in the custom dataset</span></div>
+<div><b class="ct" data-n="24">24</b><span>speakers recorded</span></div>
+<div><b class="ct" data-n="9">9</b><span>NLU models benchmarked</span></div>
+</div>
+</div>
+<div class="rv">
+<h3>Models compared on the same data</h3>
+<p>Rule-based and classical baselines against seven transformers. MuRIL gave the best result (weighted F1 0.9292), so it runs in the deployed system.</p>
+<div class="bars" id="modelBars"></div>
+</div>
+</div>
+<div class="vis rv">
+<a class="shot" href="https://www.linkedin.com/feed/update/urn:li:activity:7453143523480215552/"><img src="img/yolo_metrics.jpg" alt="Bar chart comparing precision, recall, mAP@50 and mAP@50-95 for four YOLO models" loading="lazy"></a>
+<div>
+<h3>Vision module: four YOLO models on a custom dataset</h3>
+<p>Annotated in Roboflow and trained YOLOv5m, YOLOv8n, YOLOv8s and YOLOv11m with tuned hyperparameters. YOLOv11m gave the best balance of accuracy and robustness, so it runs on the robot.</p>
+<div class="facts">
+<div><b>≈0.98</b><span>mAP@50, YOLOv11m</span></div>
+<div><b>≈0.68</b><span>mAP@50-95</span></div>
+<div><b>0.97 to 0.98</b><span>precision and recall</span></div>
+</div>
+<p style="margin-top:14px"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7453143523480215552/">Read the LinkedIn post ↗</a></p>
+</div>
+</div>
+</div></section>
+<section id="contact" class="contact"><div class="wrap">
+<div>
+<h2>Looking for a funded PhD or research position</h2>
+<p>Open to PhD, research assistant and lecturer roles in robotics, embedded intelligence, language for robots and applied computer vision.</p>
+</div>
+<div class="cta" style="margin:0"><a class="p" href="https://www.linkedin.com/in/tanjim-samad-swapnil-73338a239/">LinkedIn profile</a><a class="s" href="https://github.com/tanjimsamad">github.com/tanjimsamad</a></div>
+</div></section>
+<footer><div class="wrap">Tanjim Samad Swapnil · Rajshahi University of Engineering and Technology, Bangladesh</div></footer>
+<script src="js/site.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/geometries/RoundedBoxGeometry.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/BokehShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/BokehPass.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cannon.js/0.6.2/cannon.min.js"></script>
+<script src="js/cg-core.js"></script>
+<script src="js/scenes3d.js"></script>
+<script src="js/thesis-film.js"></script>
+</body>
+</html>

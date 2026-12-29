@@ -382,6 +382,187 @@ S.medbanglatrust_exp3 = () => {
   } };
 };
 
+/* ---------- projects added December 2026 ---------- */
+const lerp = (a, b, k) => a + (b - a) * k;
+const smooth = k => { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); };
+const capsule = (r, l, m) => grp(cyl(r, r, l, m, 0, 0, 0, 20), sph(r, m, 0, l / 2, 0), sph(r, m, 0, -l / 2, 0));
+
+/* Five-bar parallel robot. Real inverse kinematics; released chocolates fall as rigid bodies. */
+S.choco_5bar = () => {
+  const root = grp(ground()); const W = CG.world();
+  const steel = mat('#cfd8dc', { metalness: .85, roughness: .24 }), dark = mat('#263238', { metalness: .5, roughness: .35 });
+  root.add(box(5.6, .16, 4.4, mat('#37474f', { metalness: .55, roughness: .38 }), 0, .5, .1));
+  for (const x of [-2.6, 2.6]) for (const z of [-1.9, 2.1]) root.add(box(.16, .44, .16, dark, x, .22, z));
+  if (W) { CG.sBox(W, 5.6, .16, 4.4, 0, .5, .1); CG.sBox(W, 30, .2, 30, 0, -.1, 0); }
+  const TOP = .58, B = [[-.5, -1.45], [.5, -1.45]], L1 = 1.6, L2 = 1.9, H = 1.62;
+  root.add(box(1.9, .14, .7, dark, 0, 1.2, -1.5)); for (const x of [-.8, .8]) root.add(box(.14, .62, .5, steel, x, .87, -1.55));
+  B.forEach(([x, z]) => { root.add(cyl(.24, .24, .5, mat('#1565c0', { metalness: .4, roughness: .3 }), x, 1.0, z), cyl(.12, .12, .62, steel, x, 1.4, z)); });
+  const linkBar = (len, m, y) => { const g = new T.Group(); g.add(box(len, .07, .15, m, len / 2, y, 0), cyl(.13, .13, .12, dark, 0, y, 0), cyl(.13, .13, .12, dark, len, y, 0), box(len * .6, .02, .05, dark, len / 2, y + .045, 0)); return g; };
+  const P = [linkBar(L1, steel, 0), linkBar(L1, steel, 0)], Q = [linkBar(L2, mat('#c6f36b', { roughness: .35 }), .1), linkBar(L2, mat('#c6f36b', { roughness: .35 }), -.1)];
+  P.forEach((g, i) => { g.position.set(B[i][0], H, B[i][1]); root.add(g); }); Q.forEach(g => root.add(g));
+  const tool = grp(cyl(.05, .05, .9, steel, 0, .2, 0), cyl(.11, .07, .1, mat('#ff6f59', { roughness: .5 }), 0, -.28, 0)); root.add(tool);
+  // feed belt
+  const PX = -1.75, PZ = .35; root.add(box(.72, .1, 2.6, mat('#1d1f20', { roughness: .9 }), PX, TOP + .05, 1.0));
+  for (const s of [-.39, .39]) root.add(box(.05, .16, 2.6, steel, PX + s, TOP + .08, 1.0));
+  const bars = [...Array(9)].map(() => { const b = box(.68, .01, .04, '#4a5254', PX, TOP + .106, 0); root.add(b); return b; });
+  // tray
+  const NX = 4, NZ = 3, CX = .44, CZ = .44, TX = .85, TZ = .95, cell = i => [TX + ((i % NX) - (NX - 1) / 2) * CX, TZ + (Math.floor(i / NX) - (NZ - 1) / 2) * CZ];
+  const tray = new T.Group(); root.add(tray); const gold = mat('#d4a63a', { metalness: .75, roughness: .3 });
+  const tb = (w, h, d, x, y, z) => { tray.add(box(w, h, d, gold, x, y, z)); if (W) CG.sBox(W, w, h, d, x, y, z); };
+  tb(NX * CX + .1, .04, NZ * CZ + .1, TX, TOP + .02, TZ);
+  for (let i = 0; i <= NX; i++) tb(.03, .17, NZ * CZ, TX + (i - NX / 2) * CX, TOP + .11, TZ);
+  for (let i = 0; i <= NZ; i++) tb(NX * CX, .17, .03, TX, TOP + .11, TZ + (i - NZ / 2) * CZ);
+  const kinds = ['#4e2a14', '#6d3f22', '#e8d3b0'], R = .13;
+  const chocs = [...Array(NX * NZ)].map((_, i) => { const m = mat(kinds[i % 3], { roughness: .28 }); const g = grp(box(.27, .15, .27, m), sph(.09, m, 0, .06, 0)); g.add(box(.2, .012, .025, mat(i % 3 === 2 ? '#6d3f22' : '#f3e3c8'), 0, .085, .07)); root.add(g); const b = W && CG.sBox(W, .27, .15, .27, 0, -5, 0, .2); if (b) { b.allowSleep = false; b.angularDamping = .4; } g.userData = { b, st: 0 }; return g; });
+  const trail = new T.Line(new T.BufferGeometry().setAttribute('position', new T.BufferAttribute(new Float32Array(180), 3)), new T.LineBasicMaterial({ color: 0xff6f59, transparent: true, opacity: .8 })); trail.frustumCulled = false; root.add(trail); const tp = [];
+  root.add(at(label('Two fixed motors'), 0, 2.35, -1.6), at(label('Tray'), 2.35, 1.15, 1.2), at(label('Feed belt'), -2.3, 1.2, 1.7), at(label('Kinematics tested in MATLAB', { border: '#ff6f59', size: 26 }), 2.6, 2.05, -1.9));
+  const C = 1.9, N = NX * NZ, full = N * C + 2.2; let loop = -1;
+  const pose = (x, z, y) => {
+    B.forEach(([bx, bz], i) => { const dx = x - bx, dz = z - bz, d = Math.min(L1 + L2 - .001, Math.hypot(dx, dz)), a = Math.acos((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d)), th = Math.atan2(dz, dx) + (i ? -a : a);
+      const ex = bx + Math.cos(th) * L1, ez = bz + Math.sin(th) * L1; P[i].rotation.y = -th; Q[i].position.set(ex, H, ez); Q[i].rotation.y = -Math.atan2(z - ez, x - ex); });
+    tool.position.set(x, y + .4, z);
+  };
+  return { root, swing: .38, cam: [3.9, 5.3, 5.9], look: [0, .75, .15], update(t, dt) {
+    const T0 = t % full, lp = Math.floor(t / full); if (lp !== loop) { loop = lp; chocs.forEach(c => c.userData.st = 0); tp.length = 0; }
+    const i = Math.min(N, Math.floor(T0 / C)), k = i < N ? (T0 - i * C) / C : 0, out = T0 > N * C + .3 ? smooth((T0 - N * C - .3) / 1.5) : 0;
+    const dwell = TOP + .17, up = 1.12, [cx, cz] = cell(Math.min(i, N - 1)); let x, z, y, hold = false;
+    if (k < .12) { x = PX; z = PZ; y = lerp(up, dwell + .1, smooth(k / .12)); }
+    else if (k < .24) { x = PX; z = PZ; y = lerp(dwell + .1, up, smooth((k - .12) / .12)); hold = true; }
+    else if (k < .6) { const e = smooth((k - .24) / .36); x = lerp(PX, cx, e); z = lerp(PZ, cz, e); y = up; hold = true; }
+    else if (k < .7) { x = cx; z = cz; y = lerp(up, dwell + .22, smooth((k - .6) / .1)); hold = true; }
+    else { const e = smooth((k - .74) / .26); x = lerp(cx, PX, e); z = lerp(cz, PZ, e); y = lerp(dwell + .22, up, smooth((k - .7) / .1)); }
+    if (i >= N) { x = PX; z = PZ; y = up; }
+    pose(x, z, y);
+    chocs.forEach((c, n) => { const u = c.userData, b = u.b; if (!b) return;
+      if (n > i || (n === i && k < .12)) { const q = n - i - (i < N ? smooth(Math.max(0, (k - .5) / .4)) * (n > i ? 1 : 0) : 0); b.position.set(PX, TOP + .18, PZ + q * .42); b.velocity.set(0, 0, 0); b.angularVelocity.set(0, 0, 0); b.quaternion.set(0, 0, 0, 1); c.visible = b.position.z < 2.35; u.st = 0; }
+      else if (n === i && hold) { b.position.set(x, y - .1, z); b.velocity.set(0, 0, 0); b.angularVelocity.set(0, 0, 0); c.visible = true; u.st = 1; }
+      else if (u.st < 2) { u.st = 2; if (dt === 0 || Math.abs(b.position.x - cell(n)[0]) > .3) { const q = cell(n); b.position.set(q[0], TOP + .13, q[1]); } b.velocity.set(0, 0, 0); b.angularVelocity.set((n % 3 - 1) * 1.2, 0, (n % 2 - .5) * 1.5); c.visible = true; } });
+    if (W && dt) W.step(1 / 60, dt, 3);
+    chocs.forEach(c => { if (c.userData.b) { CG.sync(c, c.userData.b); if (c.userData.st === 2) c.position.x += out * 4; } }); tray.position.x = out * 4; const vis = out < .75; tray.visible = vis; chocs.forEach(c => { if (c.userData.st === 2) c.visible = vis; });
+    bars.forEach((b, n) => b.position.z = 2.25 - ((n * .29 + t * .25) % 2.6));
+    if (dt) { tp.push([x, H + .16, z]); if (tp.length > 60) tp.shift(); } const p = trail.geometry.attributes.position; for (let n = 0; n < 60; n++) { const q = tp[Math.min(n, tp.length - 1)] || [x, H, z]; p.setXYZ(n, ...q); } p.needsUpdate = true;
+  } };
+};
+
+/* Smart bin: item lands on the flap, the camera scans it, the flap tips to the matching side. */
+S.ecosort_cam = () => {
+  const root = grp(ground()); const W = CG.world(); const FY = 2.05, HW = 1.2, D = .62;
+  const shell = mat('#2f6f5e', { roughness: .35, metalness: .25 }), glass = new T.MeshStandardMaterial({ color: 0xbfe9df, transparent: true, opacity: .12, roughness: .05, metalness: .1, depthWrite: false });
+  const wall = (w, h, d, x, y, z, m, show = true) => { if (show) root.add(box(w, h, d, m, x, y, z)); if (W) CG.sBox(W, w, h, d, x, y, z); };
+  if (W) CG.sBox(W, 30, .2, 30, 0, -.1, 0);
+  wall(HW * 2 + .16, .1, D * 2 + .16, 0, .05, 0, shell); wall(.08, 3.0, D * 2 + .1, -HW - .04, 1.5, 0, shell); wall(.08, 3.0, D * 2 + .1, HW + .04, 1.5, 0, shell);
+  wall(HW * 2 + .16, 3.0, .08, 0, 1.5, -D - .04, shell); wall(HW * 2, 3.0, .08, 0, 1.5, D + .04, null, false); { const g = mesh(new T.BoxGeometry(HW * 2, 2.9, .03), glass, 0, 1.5, D + .02, false); root.add(g); }
+  wall(.06, 1.75, D * 2, 0, .95, 0, mat('#90a4ae', { metalness: .6, roughness: .3 }));
+  root.add(box(HW - .08, .02, D * 2 - .05, mat('#c6f36b', { roughness: .6 }), -HW / 2, .115, 0), box(HW - .08, .02, D * 2 - .05, mat('#ff6f59', { roughness: .6 }), HW / 2, .115, 0));
+  const flap = grp(box(2.1, .06, D * 2 - .08, mat('#eceff1', { roughness: .3, metalness: .2 })), (() => { const c = cyl(.06, .06, D * 2 - .02, mat('#455a64', { metalness: .8, roughness: .25 })); c.rotation.x = Math.PI / 2; c.position.y = -.05; return c; })()); flap.position.y = FY; root.add(flap);
+  let fb; if (W) { fb = CG.sBox(W, 2.1, .06, D * 2 - .08, 0, FY, 0); fb.type = CANNON.Body.KINEMATIC; const fm = new CANNON.Material('flap'); W.addContactMaterial(new CANNON.ContactMaterial(fm, W.defaultMaterial, { friction: .16, restitution: .08 })); fb.material = fm; }
+  root.add(box(.34, .3, .26, mat('#1565c0', { roughness: .3 }), 0, FY, -D - .2));
+  const lid = new T.Group(); lid.position.set(0, 3.02, -D - .04); lid.add(box(HW * 2 + .2, .08, D * 2 + .2, shell, 0, .04, D + .04), box(.5, .05, .06, mat('#eceff1'), 0, .09, D * 2 + .06)); root.add(lid);
+  const camM = grp(box(.36, .26, .16, dark2(), 0, 0, 0), cyl(.075, .09, .1, mat('#0d47a1', { metalness: .6, roughness: .12 }), 0, -.02, .12, 24)); camM.children[1].rotation.x = Math.PI / 2; camM.position.set(0, 2.82, -D + .1); camM.rotation.x = .75; root.add(camM);
+  function dark2() { return mat('#1c2529', { roughness: .35, metalness: .3 }); }
+  const led = sph(.045, glow('#c6f36b', 1.6), .13, 2.93, -D + .2); root.add(led);
+  const cone = new T.Mesh(new T.ConeGeometry(.62, .95, 32, 1, true), new T.MeshBasicMaterial({ color: 0xc6f36b, transparent: true, opacity: 0, side: T.DoubleSide, depthWrite: false })); cone.position.set(0, 2.48, -.08); root.add(cone);
+  const son = grp(box(.42, .2, .1, mat('#1565c0'), 0, 0, 0)); [-.1, .1].forEach(x => { const c = cyl(.075, .075, .1, mat('#cfd8dc', { metalness: .8, roughness: .25 }), x, 0, .08); c.rotation.x = Math.PI / 2; son.add(c); }); son.position.set(.7, 2.75, D + .12); root.add(son);
+  const sim = pcb(.6, .42, '#0b5fa5'); sim.rotation.z = -Math.PI / 2; sim.position.set(HW + .12, 1.6, 0); root.add(sim); const rings = [0, 1, 2].map(() => { const r = ringPulse('#ff6f59'); r.position.set(HW + .4, 2.2, 0); r.visible = false; root.add(r); return r; });
+  root.add(box(HW * 2, .05, .9, mat('#90a4ae', { metalness: .7, roughness: .3 }), 0, .025, 0));
+  root.add(at(label('ESP32-CAM + AI model'), -1.75, 3.5, -.5), at(label('Plastic'), -.62, .42, .95), at(label('Non-plastic', { border: '#ff6f59' }), .66, .42, .95), at(label('Servo flap'), -1.95, FY + .12, .3), at(label('Sonar'), 1.75, 2.95, .7));
+  const call = at(label('Bin full: calling the city corporation', { border: '#ff6f59', size: 26 }), .3, 4.25, 0); root.add(call); let tag = null; const tags = [at(label('plastic'), 1.05, 3.45, 0), at(label('non-plastic', { border: '#ff6f59' }), 1.05, 3.45, 0)]; tags.forEach(x => { x.visible = false; root.add(x); });
+  // items: plastic bottle, paper ball, plastic cup, carton, bottle, apple
+  const pet = c => { const m = new T.MeshStandardMaterial({ color: new T.Color(c).convertSRGBToLinear(), roughness: .08, transparent: true, opacity: .72, envMapIntensity: 1 }); return grp(cyl(.15, .15, .42, m, 0, -.06, 0), cyl(.05, .15, .13, m, 0, .215, 0), cyl(.058, .058, .06, mat('#e53935'), 0, .3, 0), cyl(.153, .153, .14, mat('#1e88e5', { roughness: .4 }), 0, -.05, 0)); };
+  const defs = [[1, () => pet('#9be7ff'), [.3, .62, .3]], [0, () => mesh(new T.IcosahedronGeometry(.18, 1), mat('#f5efe0', { roughness: .95, flatShading: true })), .18], [1, () => grp(cyl(.17, .12, .34, mat('#ff8a65', { roughness: .25 }), 0, 0, 0), cyl(.18, .18, .03, mat('#fff'), 0, .17, 0)), [.3, .36, .3]], [0, () => box(.36, .26, .24, mat('#b98a5a', { roughness: .85 }), 0, 0, 0), [.36, .26, .24]], [1, () => pet('#b9f6ca'), [.3, .62, .3]], [0, () => grp(sph(.17, mat('#d32f2f', { roughness: .3 }), 0, 0, 0), cyl(.012, .012, .1, mat('#5d4037'), 0, .19, 0)), .17]];
+  const items = defs.map(([pl, mk, s]) => { const g = mk(); root.add(g); let b = null; if (W) { b = new CANNON.Body({ mass: .5, shape: typeof s === 'number' ? new CANNON.Sphere(s) : new CANNON.Box(new CANNON.Vec3(s[0] / 2, s[1] / 2, s[2] / 2)) }); b.material = W.defaultMaterial; b.allowSleep = false; b.angularDamping = .35; b.linearDamping = .05; W.addBody(b); } g.userData = { pl, b, live: false }; g.visible = false; return g; });
+  const C = 4.2, full = C * items.length + 3.6; let loop = -1; const hide = g => { g.visible = false; g.userData.live = false; if (g.userData.b) { g.userData.b.position.set(items.indexOf(g) * 3 - 8, 1, -14); g.userData.b.velocity.set(0, 0, 0); } };
+  let last = 0;
+  return { root, swing: .38, cam: [2.7, 4.3, 7.2], look: [0, 1.95, 0], update(t, dt) {
+    const T0 = t % full, lp = Math.floor(t / full); if (lp !== loop) { loop = lp; items.forEach(hide); }
+    const i = Math.floor(T0 / C), k = T0 - i * C, it = items[i]; let ang = 0;
+    lid.rotation.x = -1.25 * (it ? smooth(k / .45) * (1 - smooth((k - 1.25) / .5)) : 0);
+    if (it) { const dir = it.userData.pl ? 1 : -1; ang = dir * 1.08 * smooth((k - 2.35) / .28) * (1 - smooth((k - 3.45) / .4));
+      if (k > .45 && !it.userData.live) { it.userData.live = true; it.visible = true; const b = it.userData.b; if (b) { b.position.set(0, 3.9, .05); b.velocity.set(0, -1, 0); b.angularVelocity.set(.3, .6, dir * .8); b.quaternion.setFromAxisAngle(new CANNON.Vec3(1, 0, 0), 1.45); } } }
+    const scan = it && k > 1.45 && k < 2.3; cone.material.opacity = scan ? .16 + .1 * Math.sin(t * 22) : 0; led.material.emissiveIntensity = scan ? 3 : .8; led.material.emissive.set(scan ? '#ffffff' : '#7fae32');
+    tags.forEach((s, n) => s.visible = !!it && k > 2.0 && k < 3.3 && (it.userData.pl ? 0 : 1) === n);
+    if (fb) { fb.quaternion.setFromAxisAngle(new CANNON.Vec3(0, 0, 1), ang); fb.angularVelocity.set(0, 0, dt ? Math.max(-6, Math.min(6, (ang - last) / dt)) : 0); fb.velocity.set(0, 0, 0); fb.position.set(0, FY, 0); }
+    last = ang; flap.rotation.z = ang;
+    if (W && dt) W.step(1 / 60, dt, 3); items.forEach(g => g.userData.live && g.userData.b && CG.sync(g, g.userData.b));
+    const alarm = !it; call.visible = alarm; rings.forEach((r, n) => { r.visible = alarm; const f = (t * .8 + n / 3) % 1; r.scale.setScalar(.4 + f * 2.6); r.material.opacity = 1 - f; });
+  } };
+};
+
+/* Assistive cane: sonar warning first, then a physics fall and the emergency call. */
+S.safestick = () => {
+  const root = grp(ground(18)); const W = CG.world(); if (W) CG.sBox(W, 40, .2, 40, 0, -.1, 0).collisionFilterMask = 3;
+  const skin = mat('#cfd8dc', { roughness: .4 }), shirt = mat('#1e88e5', { roughness: .7 }), trous = mat('#37474f', { roughness: .8 }), glove = mat('#ff6f59', { emissive: '#ff6f59', emissiveIntensity: 0, roughness: .5 });
+  const torso = grp(capsule(.2, .42, shirt), capsule(.14, .1, trous), sph(.165, skin, 0, .62, 0), cyl(.07, .07, .14, skin, 0, .45, 0), box(.1, .07, .3, mat('#111', { roughness: .15, metalness: .4 }), .12, .65, 0)); torso.children[1].position.y = -.3; torso.children[1].scale.z = 1.25; torso.children[0].scale.z = 1.25;
+  const leg = () => { const g = grp(capsule(.095, .72, trous), box(.32, .1, .16, mat('#1b1b1b'), .07, -.45, 0)); return g; }, arm = m => grp(capsule(.065, .46, shirt), sph(.085, m, 0, -.3, 0));
+  const legs = [leg(), leg()], arms = [arm(glove), arm(skin)]; const cane = grp(cyl(.022, .022, 1.5, mat('#fafafa', { roughness: .3 }), 0, 0, 0), cyl(.024, .024, .3, mat('#e53935'), 0, -.55, 0), box(.16, .1, .12, mat('#0b5fa5', { roughness: .35 }), .06, -.18, 0), cyl(.035, .035, .22, mat('#222'), 0, .68, 0)); const eye = sph(.03, glow('#c6f36b', 2), .15, -.18, .03); cane.add(eye);
+  const parts = [torso, ...legs, ...arms, cane]; parts.forEach(p => root.add(p));
+  const ob = grp(box(.62, .82, .9, mat('#b9563a', { roughness: .85 }), 0, .41, 0), box(.64, .1, .92, mat('#ffd54f'), 0, .62, 0)); root.add(ob);
+  const lines = [...Array(9)].map((_, i) => { const l = box(.7, .012, .1, '#48756b', 0, .008, 1.15); root.add(l); return l; });
+  const waves = [0, 1, 2, 3].map(() => { const r = new T.Mesh(new T.TorusGeometry(.26, .014, 8, 40), new T.MeshBasicMaterial({ color: 0xc6f36b, transparent: true, depthWrite: false })); r.rotation.y = Math.PI / 2; root.add(r); return r; });
+  const buzz = [0, 1].map(() => { const r = ringPulse('#ff6f59'); root.add(r); return r; }), sos = [0, 1, 2].map(() => { const r = ringPulse('#ff6f59'); r.rotation.x = Math.PI / 2; root.add(r); return r; });
+  const phone = grp(box(.62, 1.15, .07, mat('#14191c', { roughness: .2, metalness: .5 })), box(.54, 1.0, .01, glow('#0f4a3c', .7), 0, 0, .042), cyl(.13, .13, .02, glow('#c6f36b', 1.4), 0, -.28, .05)); phone.children[2].rotation.x = Math.PI / 2; phone.position.set(1.9, 1.75, -.7); phone.rotation.y = -.15; root.add(phone);
+  const lb = { son: at(label('Sonar finds an obstacle'), 1.5, 2.6, 0), warn: at(label('Glove vibrates + voice warning', { border: '#ff6f59' }), .3, 2.75, 0), fall: at(label('Inertial sensor: fall detected', { border: '#ff6f59' }), -.4, 1.75, 0), call: at(label('SIM module calls a close contact'), 1.2, 2.75, -.7) }; Object.values(lb).forEach(l => root.add(l));
+  const HIP = .98, sz = [.13, -.13], shY = 1.68; let bodies = null, fallen = false, cons = [], loop = -1; const V = (x, y, z) => new CANNON.Vec3(x, y, z);
+  if (W) { const mk = (m, w, h, d) => { const b = CG.sBox(W, w, h, d, 0, 60, 0, m); b.allowSleep = false; b.angularDamping = .55; b.linearDamping = .08; b.collisionFilterGroup = 2; b.collisionFilterMask = 1; return b; }; bodies = [mk(12, .36, 1.15, .44), mk(5, .2, .92, .19), mk(5, .2, .92, .19), mk(2, .14, .64, .14), mk(2, .14, .64, .14), mk(.8, .07, 1.5, .07)]; }
+  const setLimb = (g, px, py, pz, a, len) => { g.position.set(px + Math.sin(a) * len, py - Math.cos(a) * len, pz); g.rotation.set(0, 0, a); };
+  const stand = (t, w, sway) => { const s = Math.sin(t * 5) * w, bob = Math.abs(Math.cos(t * 5)) * .025 * w; torso.position.set(0, 1.38 + bob, sway); torso.rotation.set(0, 0, -.04);
+    legs.forEach((g, i) => setLimb(g, 0, HIP + bob, sway + sz[i], (i ? -1 : 1) * s * .42, .47)); const a = .92 + Math.sin(t * 2.5) * .03; setLimb(arms[0], .02, shY + bob, sway + .3, a, .27); setLimb(arms[1], 0, shY + bob, sway - .3, s * .4, .27);
+    const hx = .02 + Math.sin(a) * .57, hy = shY + bob - Math.cos(a) * .57, dx = Math.sqrt(Math.max(.01, 1.36 * 1.36 - hy * hy)), th = Math.atan2(dx, hy); cane.position.set(hx + Math.sin(th) * .61, hy - Math.cos(th) * .61, sway + .3 + Math.sin(t * 2.5) * .03); cane.rotation.set(0, 0, th); };
+  const F = 7.2, full = 12.5;
+  return { root, swing: .38, cam: [2.2, 2.7, 6.7], look: [.55, 1.15, 0], update(t, dt) {
+    const T0 = t % full, lp = Math.floor(t / full); if (lp !== loop) { loop = lp; fallen = false; cons.forEach(c => W.removeConstraint(c)); cons = []; }
+    const go = T0 < F ? T0 : F, slow = smooth((T0 - 3.0) / .5) * (1 - smooth((T0 - 4.4) / .4)), w = 1 - slow, sway = .95 * smooth((T0 - 4.5) / .9) * (1 - smooth((T0 - 6.2) / .8));
+    const dist = go < 3.2 ? go * .9 : go < 4.5 ? 2.88 + (go - 3.2) * .1 : 3.01 + (go - 4.5) * 1.5; ob.position.set(4.6 - dist, 0, -.25); lines.forEach((l, i) => l.position.x = ((i * 1.6 - dist + 40) % 14.4) - 7.2);
+    if (T0 < F) stand(t, w, sway);
+    else if (bodies) {
+      if (!fallen) { fallen = true; parts.forEach((p, i) => { const b = bodies[i]; b.position.set(p.position.x, p.position.y, p.position.z); b.quaternion.set(p.quaternion.x, p.quaternion.y, p.quaternion.z, p.quaternion.w); b.velocity.set(.9, 0, 0); b.angularVelocity.set(0, 0, 0); });
+        bodies[0].angularVelocity.set(.35, 0, -2.1); bodies[1].velocity.set(-.5, .2, 0); bodies[2].velocity.set(-.2, 0, 0); bodies[5].angularVelocity.set(1.2, .5, -1.5); bodies[5].velocity.set(.8, .8, .5);
+        const add = (a, pa, b, pb) => { const c = new CANNON.PointToPointConstraint(bodies[a], pa, bodies[b], pb, 900); c.collideConnected = false; W.addConstraint(c); cons.push(c); };
+        add(0, V(0, -.42, .13), 1, V(0, .47, 0)); add(0, V(0, -.42, -.13), 2, V(0, .47, 0)); add(0, V(0, .3, .3), 3, V(0, .27, 0)); add(0, V(0, .3, -.3), 4, V(0, .27, 0)); }
+      if (dt) { const up = b => b.quaternion.vmult(V(0, 1, 0)), u0 = up(bodies[0]); [1, 2].forEach(i => { const x = up(bodies[i]).cross(u0), g = dt * 55; bodies[i].angularVelocity.set(bodies[i].angularVelocity.x + x.x * g, bodies[i].angularVelocity.y + x.y * g, bodies[i].angularVelocity.z + x.z * g); bodies[0].angularVelocity.set(bodies[0].angularVelocity.x - x.x * g * .4, bodies[0].angularVelocity.y - x.y * g * .4, bodies[0].angularVelocity.z - x.z * g * .4); }); W.step(1 / 60, dt, 3); }
+      parts.forEach((p, i) => CG.sync(p, bodies[i]));
+    }
+    const near = T0 > 2.7 && T0 < 5.4, walk = T0 < 5.6; eye.updateWorldMatrix(true, false); const ep = root.worldToLocal(eye.getWorldPosition(new T.Vector3())); const reach = Math.max(.3, ob.position.x - .32 - ep.x);
+    waves.forEach((r, n) => { const f = (t * .9 + n / 4) % 1; r.visible = walk && reach > .3; r.position.set(ep.x + f * Math.min(2.6, reach), ep.y, ep.z); r.scale.setScalar(.25 + f * 1.1); r.material.opacity = (1 - f) * .9; r.material.color.set(near ? 0xff6f59 : 0xc6f36b); });
+    glove.emissiveIntensity = near ? 1.2 + Math.sin(t * 40) * .8 : 0; if (near) arms[0].position.y += Math.sin(t * 70) * .006;
+    buzz.forEach((r, n) => { r.visible = near; const f = (t * 2 + n / 2) % 1; r.position.set(arms[0].position.x + .2, arms[0].position.y - .15, arms[0].position.z); r.scale.setScalar(.35 + f * .8); r.material.opacity = 1 - f; });
+    const dn = T0 > F + 1.2, cl = T0 > F + 2.2; sos.forEach((r, n) => { r.visible = dn; const f = (t * .8 + n / 3) % 1; r.position.set(cane.position.x, .1 + f * .1, cane.position.z); r.scale.setScalar(.4 + f * 3); r.material.opacity = 1 - f; });
+    phone.visible = cl; phone.rotation.z = cl ? Math.sin(t * 38) * .035 * (Math.sin(t * 3) > 0 ? 1 : 0) : 0; phone.scale.setScalar(cl ? smooth((T0 - F - 2.2) / .35) + .001 : .001); phone.position.set(1.95, 1.7, -.7);
+    lb.son.visible = T0 > .5 && T0 < 2.7; lb.warn.visible = near; lb.fall.visible = dn && !cl; lb.call.visible = cl; ob.visible = ob.position.x > -4.5 && ob.position.x < 6;
+  } };
+};
+
+/* Night road: each lamp wakes when a car reaches its infrared sensor. */
+S.smartlume = () => {
+  const root = new T.Group(); const asphalt = CG.canvasTex(512, 512, (x, w, h) => { x.fillStyle = '#4a4f55'; x.fillRect(0, 0, w, h); for (let i = 0; i < 9000; i++) { const v = 50 + Math.random() * 70; x.fillStyle = `rgba(${v},${v},${v + 5},.5)`; x.fillRect(Math.random() * w, Math.random() * h, 2, 2); } }, [8, 2]);
+  const road = new T.Mesh(new T.PlaneGeometry(24, 3.6), new T.MeshStandardMaterial({ map: asphalt, roughness: .5, metalness: .15 })); road.rotation.x = -Math.PI / 2; road.receiveShadow = true; root.add(road);
+  const grass = new T.Mesh(new T.PlaneGeometry(40, 30), mat('#2c5a3f', { roughness: 1 })); grass.rotation.x = -Math.PI / 2; grass.position.y = -.02; root.add(grass);
+  for (const z of [-1.9, 1.9]) root.add(box(24, .1, .2, mat('#9aa4a8', { roughness: .8 }), 0, .05, z)); for (let i = 0; i < 16; i++) root.add(box(.8, .01, .08, mat('#f2f2e6'), -11.2 + i * 1.5, .008, 0));
+  // skyline with lit windows, stars
+  const win = seed => CG.canvasTex(64, 128, (x, w, h) => { x.fillStyle = '#0a1417'; x.fillRect(0, 0, w, h); let s = seed; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 5; i++) for (let j = 0; j < 11; j++) { x.fillStyle = r() > .68 ? '#e8b85c' : '#13262a'; x.fillRect(6 + i * 11, 6 + j * 11, 6, 7); } });
+  for (let i = 0; i < 11; i++) { const h = 1.6 + ((i * 37) % 23) / 9, tx = win(i * 97 + 11); const m = new T.MeshStandardMaterial({ color: 0x223034, map: tx, emissive: 0xffffff, emissiveMap: tx, emissiveIntensity: .32, roughness: .9 }); root.add(mesh(new T.BoxGeometry(1.35, h, 1), m, -8.6 + i * 1.72, h / 2, -6.2 - (i % 3) * .7, false)); }
+  const sg = new T.BufferGeometry(), sp = []; for (let i = 0; i < 140; i++) sp.push((Math.random() - .5) * 34, 3.5 + Math.random() * 9, -12); sg.setAttribute('position', new T.Float32BufferAttribute(sp, 3)); root.add(new T.Points(sg, new T.PointsMaterial({ color: 0xcfe3ff, size: .05, fog: false })));
+  for (let i = 0; i < 7; i++) { const x = -7.5 + i * 2.5; root.add(cyl(.06, .08, .5, '#4e342e', x, .25, -3.2), sph(.42, mat('#1f5a38', { roughness: .95 }), x, .85, -3.2), sph(.3, mat('#26693f', { roughness: .95 }), x + .2, 1.15, -3.1)); }
+  // lamps with sensors
+  const X = [-4.8, -2.4, 0, 2.4, 4.8], lamps = X.map(x => { const metal = mat('#90a4ae', { metalness: .7, roughness: .35 }); root.add(cyl(.04, .06, 2.5, metal, x, 1.25, -2.05)); const arm = cyl(.03, .03, .9, metal, x, 2.5, -1.65); arm.rotation.x = Math.PI / 2; root.add(arm);
+    const bulb = box(.2, .05, .4, mat('#fff3d0', { emissive: '#ffdf9a', emissiveIntensity: 0 }), x, 2.44, -1.25); root.add(box(.26, .07, .48, metal, x, 2.5, -1.25), bulb);
+    const l = new T.SpotLight(0xffd694, 0, 6.5, .82, .7, 1.1); l.position.set(x, 2.42, -1.25); l.target.position.set(x, 0, -.35); root.add(l, l.target);
+    const cm = new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, uniforms: { k: { value: 0 } }, vertexShader: 'varying float h; void main(){ h = uv.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }', fragmentShader: 'varying float h; uniform float k; void main(){ gl_FragColor = vec4(1.,.8,.45, k * .22 * h * h); }' });
+    const c = new T.Mesh(new T.ConeGeometry(1.5, 2.4, 40, 1, true), cm); c.position.set(x, 1.22, -.85); c.rotation.x = -.2; root.add(c);
+    const s = grp(box(.14, .22, .12, mat('#1565c0', { roughness: .4 }), x, .21, 1.95), sph(.035, glow('#ff6f59', 2), x, .25, 1.87)); root.add(s); const bm = new T.Mesh(new T.CylinderGeometry(.008, .008, 3.7, 6), new T.MeshBasicMaterial({ color: 0xff4a3a, transparent: true, opacity: .4 })); bm.rotation.x = Math.PI / 2; bm.position.set(x, .25, .02); root.add(bm);
+    return { x, bulb, l, cm, led: s.children[1], bm, k: 0 }; });
+  const car = c => { const m = mat(c, { metalness: .55, roughness: .22, envMapIntensity: .8 }), g = new T.Group(), body = new T.Group(); const sh = new T.Shape(); [[-.86, .16], [-.88, .4], [-.62, .46], [-.4, .7], [.22, .7], [.5, .46], [.86, .38], [.9, .16]].forEach((p, i) => i ? sh.lineTo(...p) : sh.moveTo(...p)); const geo = new T.ExtrudeGeometry(sh, { depth: .66, bevelEnabled: true, bevelSize: .035, bevelThickness: .04, bevelSegments: 3 }); geo.translate(0, 0, -.33); body.add(mesh(geo, m));
+    const gl = mat('#5f8ea6', { roughness: .1, metalness: .3 }), ws = new T.Shape(); [[-.53, .48], [-.36, .66], [.18, .66], [.4, .48]].forEach((p, i) => i ? ws.lineTo(...p) : ws.moveTo(...p)); const wg = new T.ExtrudeGeometry(ws, { depth: .76, bevelEnabled: false }); wg.translate(0, 0, -.38); body.add(mesh(wg, gl)); for (const z of [-.24, .24]) body.add(box(.05, .09, .15, glow('#fff6da', 2.4), .91, .31, z), box(.05, .08, .16, glow('#ff2d20', 1.8), -.9, .34, z)); g.add(body);
+    const ws2 = []; for (const x of [-.52, .54]) for (const z of [-.36, .36]) { const w = wheel(.16, .11, '#111', '#b0bec5'); w.position.set(x, .16, z); g.add(w); ws2.push(w); }
+    const hb = new T.Mesh(new T.ConeGeometry(.5, 1.9, 28, 1, true), new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, vertexShader: 'varying float h; void main(){ h = uv.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }', fragmentShader: 'varying float h; void main(){ gl_FragColor = vec4(1.,.95,.8, .16 * h * h); }' })); hb.rotation.z = Math.PI / 2; hb.position.set(1.85, .24, 0); g.add(hb); root.add(g); g.userData = { body, w: ws2, y: 0, v: 0, a: 0, av: 0 }; return g; };
+  const cars = [car('#e53935'), car('#1e88e5')]; cars[1].rotation.y = Math.PI; cars[0].position.z = .85; cars[1].position.z = -.85;
+  root.add(at(label('IR sensors'), 2.4, .62, 2.35), at(label('Lamp wakes as the car passes'), 0, 3.15, -1.2), at(label('Arduino Uno'), -2.3, .62, 2.6)); const ard = pcb(.7, .5, '#0b5fa5'); ard.position.set(-2.3, .06, 2.6); root.add(ard);
+  return { root, swing: .38, night: true, cam: [1.6, 3.3, 8.2], look: [0, 1.0, -.4], update(t, dt) {
+    const p = [((t * 2.1 + 5) % 15) - 7.5, 7.5 - ((t * 1.55 + 11) % 15)]; cars.forEach((c, i) => { const u = c.userData; c.position.x = p[i]; u.w.forEach(w => w.rotation.z = -t * (i ? 1.55 : 2.1) / .16); if (dt) { const bump = Math.sin(t * 9 + i * 2) > .97 ? 5 : 0; u.v += (-90 * u.y - 7 * u.v + bump) * dt; u.y += u.v * dt; } u.body.position.y = u.y; u.body.rotation.z = u.v * .06; });
+    lamps.forEach(l => { const hit = p.some(x => Math.abs(x - l.x) < 1.15); l.k += ((hit ? 1 : 0) - l.k) * (dt ? 1 - Math.exp(-dt * (hit ? 14 : 4)) : 1); l.l.intensity = l.k * 5.5; l.bulb.material.emissiveIntensity = l.k * 2.6; l.cm.uniforms.k.value = l.k; const b = p.some(x => Math.abs(x - l.x) < .9); l.bm.material.opacity = b ? .08 : .45; l.led.material.emissive.set(b ? '#c6f36b' : '#ff6f59'); });
+  } };
+};
+
 const hemiScale = (scene, k) => scene.children.forEach(o => { if (o.isHemisphereLight) o.intensity *= k; });
 
 /* ---------- viewer: lazy renderers, drag to rotate, pause offscreen ---------- */
@@ -400,7 +581,8 @@ function start(host) {
   Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 30 }); scene.add(sun);
   const rim = new T.DirectionalLight(0xc6f36b, .35); rim.position.set(-6, 4, -5); scene.add(rim);
   const env = window.CG && CG.env(renderer); if (env) { scene.environment = env; hemiScale(scene, .55); }
-  const sc = make(); const spin = new T.Group(); spin.add(sc.root); scene.add(spin);
+  const sc = make(); if (sc.night) { scene.environment = null; sun.intensity = .34; sun.color.set(0x9db8ff); rim.intensity = .12; scene.children.forEach(o => { if (o.isHemisphereLight) o.intensity = .42; }); }
+  const spin = new T.Group(); spin.add(sc.root); scene.add(spin);
   const cam = new T.PerspectiveCamera(38, 16 / 9, .1, 100); cam.position.set(...sc.cam); cam.lookAt(...sc.look);
   const base = new T.Vector3(...sc.cam), look = new T.Vector3(...sc.look);
   const comp = window.CG && CG.composer(renderer, scene, cam, host.clientWidth || 640, host.clientHeight || 360, { strength: .38, radius: .45, threshold: .96 });
@@ -417,7 +599,7 @@ function start(host) {
   cvs.style.touchAction = 'pan-y';
   const loop = now => {
     const dt = Math.max(0, Math.min(.05, (now - st.last) / 1000)); st.last = now; st.t += dt; st.idle += dt;
-    if (!st.drag && st.idle > 2.5) st.tyaw += dt * .12;
+    if (!st.drag && st.idle > 2.5) { if (sc.swing) st.tyaw += (Math.sin(st.t * .3) * sc.swing - st.tyaw) * Math.min(1, dt * 1.2); else st.tyaw += dt * .12; }
     st.yaw += (st.tyaw - st.yaw) * .12; st.pitch += (st.tpitch - st.pitch) * .12;
     sc.update(st.t, dt); if (fin) fin.onTick(st.t); draw(); st.raf = requestAnimationFrame(loop);
   };
